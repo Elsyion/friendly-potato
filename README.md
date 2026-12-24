@@ -1,29 +1,36 @@
 # Widget Glass HSK 5
 
-Widget jam dan kosakata Mandarin **HSK 5** (lengkap dengan pinyin, arti Bahasa Indonesia, contoh kalimat, ilustrasi, dan pelafalan suara) bergaya *glassmorphism* yang siap dipakai sebagai **Web Widget Android**.
+Aplikasi & Widget layar utama Android untuk jam dan kosakata Mandarin **HSK 5** (lengkap dengan pinyin, arti Bahasa Indonesia, contoh kalimat, ilustrasi, dan pelafalan suara) bergaya *glassmorphism*.
 
-## Tautan Langsung
+## Unduh APK Android (Native App + Widget Layar Utama)
 
-- **Mode Lengkap (dengan tombol pengaturan & hafalan):**  
-  https://elsyion.github.io/friendly-potato/
-- **Mode Widget Polos (khusus tampilan widget layar utama Android):**  
-  https://elsyion.github.io/friendly-potato/?mode=widget
+- **Unduh langsung `Widget-Glass-HSK5.apk` (Android 8.0+):**  
+  https://github.com/Elsyion/friendly-potato/releases/latest/download/Widget-Glass-HSK5.apk
+- **Halaman Rilis:**  
+  https://github.com/Elsyion/friendly-potato/releases/latest
 
-## Cara Memasang di Android
+### Cara Memasang APK & Widget di HP Android
+1. Unduh file **`Widget-Glass-HSK5.apk`** lewat browser HP Anda.
+2. Buka file tersebut lalu izinkan *Instal aplikasi dari sumber tidak dikenal* jika diminta.
+3. Buka aplikasi **Widget HSK 5**.
+4. Untuk memasang widget di layar utama:
+   - Ketuk ikon **⚙ Atur Widget** → **📌 Pasang Widget ke Layar Utama**, **atau**
+   - Tekan lama area kosong di layar utama HP → pilih **Widget** → **Glass HSK 5**.
 
-1. Gunakan aplikasi **Web Widget** di Android (misalnya dari Google Play Store seperti *Web Widget* atau aplikasi sejenis yang mendukung menampilkan halaman web di layar utama).
-2. Tambahkan widget baru ke layar utama HP.
-3. Masukkan tautan:
-   ```text
-   https://elsyion.github.io/friendly-potato/?mode=widget
-   ```
-4. Atur ukuran widget sesuai selera (disarankan lebar penuh / 4x2 atau 4x3).
-5. Ketuk ikon roda gigi kecil di pojok kanan atas untuk mengubah tema kaca, wallpaper (termasuk transparan/AMOLED), blur, format jam, dan pergantian kata otomatis.
+*(Jika tombol **Dengar** belum berbunyi, pastikan data suara Mandarin `zh-CN` sudah diunduh di Pengaturan HP → Text-to-Speech.)*
+
+---
+
+## Versi Web (GitHub Pages)
+
+- **Mode Lengkap:** https://elsyion.github.io/friendly-potato/
+- **Mode Widget Polos:** https://elsyion.github.io/friendly-potato/?mode=widget
 
 ## Fitur Utama
 
-- Jam real-time & tanggal Bahasa Indonesia (format 24 jam / 12 jam, opsi detik)
-- 40 kosakata HSK 5 bawaan dengan ilustrasi SVG, contoh kalimat, dan status *Hafal*
-- Fitur **Dengar** pelafalan kata & kalimat (Speech Synthesis)
+- **Native Android Home Screen Widget** dengan jam real-time, tanggal Bahasa Indonesia, 40 ilustrasi kosakata HSK 5, serta tombol langsung **‹ Lalu**, **🔊 Dengar**, **🎲 Acak**, dan **Lanjut ›**
+- **Aplikasi Lengkap Offline** (tidak butuh internet untuk membuka kosakata & ilustrasi)
+- **Pelafalan Mandarin Native (TextToSpeech)** di dalam aplikasi maupun langsung dari widget
 - Tambah kosakata baru sendiri & unggah foto latar / gambar kosakata
-- Pengaturan tema kaca, wallpaper, blur, transparansi, dan sudut kartu (tersimpan otomatis di perangkat)
+- Pengaturan tema kaca, wallpaper, blur, transparansi, dan sudut kartu
+- Kode sumber Android tersedia di folder [`android/`](./android) dan dapat di-build ulang lewat `android/build-apk.sh`

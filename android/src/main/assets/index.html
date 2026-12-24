@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" id="metaThemeColor" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Widget HSK 5" />
+  <title>Widget Glass HSK 5</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230ea5e9'/%3E%3Cstop offset='100%25' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Ctext x='50' y='67' font-size='54' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='bold'%3E%E6%B1%89%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230ea5e9'/%3E%3Cstop offset='100%25' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Ctext x='50' y='67' font-size='54' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='bold'%3E%E6%B1%89%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --glass-blur: 18px;
+      --glass-opacity: 0.20;
+      --glass-radius: 28px;
+      --glass-bg: rgba(255, 255, 255, 0.20);
+      --glass-border: rgba(255, 255, 255, 0.34);
+      --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      --text-main: #f8fafc;
+      --text-soft: rgba(248, 250, 252, 0.78);
+      --text-muted: rgba(248, 250, 252, 0.56);
+      --accent: #7dd3fc;
+      --accent-soft: rgba(125, 211, 252, 0.18);
+      --pill-bg: rgba(255, 255, 255, 0.14);
+      --pill-border: rgba(255, 255, 255, 0.24);
+      --modal-bg: rgba(15, 23, 42, 0.86);
+      --bg-fallback: #0f172a;
+      --progress-color: #7dd3fc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      min-height: 100dvh;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans SC', sans-serif;
+      color: var(--text-main);
+      overflow-x: hidden;
+      background: var(--bg-fallback);
+    }
+
+    /* Wallpapers */
+    body.wp-aurora {
+      background:
+        radial-gradient(at 15% 20%, rgba(56, 189, 248, 0.45) 0px, transparent 52%),
+        radial-gradient(at 85% 15%, rgba(168, 85, 247, 0.42) 0px, transparent 48%),
+        radial-gradient(at 50% 90%, rgba(16, 185, 129, 0.35) 0px, transparent 55%),
+        linear-gradient(145deg, #0b1120 0%, #172554 48%, #0f172a 100%);
+    }
+    body.wp-zamrud {
+      background:
+        radial-gradient(at 20% 25%, rgba(45, 212, 191, 0.45) 0px, transparent 50%),
+        radial-gradient(at 80% 80%, rgba(250, 204, 21, 0.24) 0px, transparent 50%),
+        linear-gradient(160deg, #042f2e 0%, #064e3b 50%, #022c22 100%);
+    }
+    body.wp-senja {
+      background:
+        radial-gradient(at 80% 20%, rgba(251, 146, 60, 0.55) 0px, transparent 52%),
+        radial-gradient(at 20% 80%, rgba(236, 72, 153, 0.45) 0px, transparent 50%),
+        linear-gradient(155deg, #1e1b4b 0%, #4c1d95 45%, #7c2d12 100%);
+    }
+    body.wp-es {
+      background:
+        radial-gradient(at 18% 18%, rgba(255, 255, 255, 0.9) 0px, transparent 45%),
+        radial-gradient(at 88% 78%, rgba(125, 211, 252, 0.65) 0px, transparent 55%),
+        linear-gradient(140deg, #bae6fd 0%, #e0f2fe 48%, #cbd5e1 100%);
+    }
+    body.wp-amoled {
+      background: #000000;
+    }
+    body.wp-transparent {
+      background: transparent !important;
+    }
+    body.wp-custom {
+      background-color: #0b1120;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+
+    /* Ambient floating orbs for aurora/zamrud/senja */
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(60px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.42;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 240px; height: 240px; top: -40px; left: -60px; background: #38bdf8; }
+    .orb-2 { width: 260px; height: 260px; bottom: -50px; right: -50px; background: #a855f7; animation-delay: -7s; }
+    body.wp-transparent .bg-orb,
+    body.wp-amoled .bg-orb,
+    body.wp-custom .bg-orb {
+      display: none;
+    }
+    body.wp-zamrud .orb-1 { background: #14b8a6; }
+    body.wp-zamrud .orb-2 { background: #84cc16; }
+    body.wp-senja .orb-1 { background: #fb923c; }
+    body.wp-senja .orb-2 { background: #ec4899; }
+    body.wp-es .orb-1 { background: #38bdf8; opacity: 0.25; }
+    body.wp-es .orb-2 { background: #6366f1; opacity: 0.2; }
+
+    @keyframes floatOrb {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(32px, 28px) scale(1.12); }
+    }
+
+    .stage {
+      position: relative;
+      z-index: 1;
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: max(16px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+      gap: 14px;
+    }
+
+    /* Main Glass Widget Card */
+    .widget-shell {
+      width: 100%;
+      max-width: 420px;
+      position: relative;
+    }
+
+    .glass-widget {
+      position: relative;
+      width: 100%;
+      border-radius: var(--glass-radius);
+      padding: 20px 20px 16px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(165%);
+      backdrop-filter: blur(var(--glass-blur)) saturate(165%);
+      overflow: hidden;
+      transition: border-radius 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .glass-widget::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.04) 42%, rgba(255, 255, 255, 0.0) 100%);
+      pointer-events: none;
+    }
+
+    .glass-widget > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Clock & Date Header */
+    .clock-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .clock-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .time-row {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      line-height: 1;
+    }
+
+    .clock-time {
+      font-size: clamp(2.4rem, 11vw, 3.3rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    .clock-sec {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .clock-ampm {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--pill-bg);
+      color: var(--text-soft);
+      letter-spacing: 0.04em;
+    }
+
+    .clock-date {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      margin-top: 2px;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .hsk-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .word-counter {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .glass-divider {
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+      margin: 2px 0 14px;
+    }
+
+    /* HSK 5 Vocabulary Card */
+    .vocab-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      padding: 6px 4px;
+      border-radius: 18px;
+      transition: transform 0.16s ease, background 0.18s ease;
+    }
+    .vocab-card:active {
+      transform: scale(0.985);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .art-frame {
+      width: 86px;
+      height: 86px;
+      min-width: 86px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .art-frame svg, .art-frame img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .vocab-text {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .vocab-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pos-tag {
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      color: var(--text-soft);
+      letter-spacing: 0.02em;
+    }
+
+    .mastered-chip {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.24);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      color: #86efac;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .hanzi-line {
+      font-family: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      font-size: clamp(2rem, 9vw, 2.55rem);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: 0.03em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+    }
+
+    .pinyin-line {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.01em;
+    }
+
+    .arti-line {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-main);
+      opacity: 0.95;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tap-hint {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Widget Action Controls */
+    .widget-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1fr 1fr;
+      gap: 7px;
+      margin-top: 14px;
+    }
+
+    .w-btn {
+      appearance: none;
+      border: 1px solid var(--pill-border);
+      background: var(--pill-bg);
+      color: var(--text-main);
+      border-radius: 13px;
+      padding: 8px 6px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.16s ease;
+      user-select: none;
+    }
+    .w-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .w-btn:active { transform: scale(0.95); }
+    .w-btn.primary-pill {
+      background: var(--accent-soft);
+      border-color: rgba(255, 255, 255, 0.34);
+      color: var(--accent);
+    }
+
+    /* Auto-rotate progress line */
+    .rotate-track {
+      height: 3px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      margin-top: 12px;
+      overflow: hidden;
+      display: none;
+    }
+    .rotate-track.active { display: block; }
+    .rotate-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--progress-color);
+      border-radius: 999px;
+      transition: width 0.25s linear;
+    }
+
+    /* Compact floating controls under widget */
+    .bottom-bar {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 4px;
+      transition: opacity 0.2s ease;
+    }
+
+    .float-pill {
+      appearance: none;
+      border: 1px solid var(--pill-border);
+      background: var(--glass-bg);
+      color: var(--text-main);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+      transition: transform 0.14s ease, background 0.16s ease;
+    }
+    .float-pill:active { transform: scale(0.95); }
+    .float-pill.active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Widget-Only Plain Mode (ideal for Web Widget on Android Homescreen) */
+    body.plain-mode .bottom-bar {
+      display: none;
+    }
+    body.plain-mode .rotate-track {
+      margin-top: 10px;
+    }
+    .corner-gear {
+      display: none;
+      position: fixed;
+      top: max(10px, env(safe-area-inset-top));
+      right: max(10px, env(safe-area-inset-right));
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(15, 23, 42, 0.28);
+      color: rgba(255, 255, 255, 0.65);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 20;
+      font-size: 1rem;
+      opacity: 0.45;
+      transition: opacity 0.2s ease;
+    }
+    .corner-gear:hover, .corner-gear:active { opacity: 1; }
+    body.plain-mode .corner-gear { display: inline-flex; }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.62);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    @media (min-width: 560px) {
+      .modal-backdrop { align-items: center; }
+    }
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.18s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 440px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: var(--modal-bg);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      -webkit-backdrop-filter: blur(22px);
+      backdrop-filter: blur(22px);
+      animation: slideUp 0.22s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .sheet-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+    .icon-close {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Detail modal layout */
+    .detail-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      padding: 8px 0 14px;
+    }
+    .detail-art {
+      width: 132px;
+      height: 132px;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+    }
+    .detail-art svg, .detail-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .detail-hanzi {
+      font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      font-size: 3rem;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-top: 4px;
+    }
+    .detail-pinyin {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #7dd3fc;
+    }
+    .detail-arti {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .example-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 14px;
+      margin: 12px 0;
+    }
+    .ex-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+    .ex-zh {
+      font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 4px;
+    }
+    .ex-py {
+      font-size: 0.86rem;
+      color: #7dd3fc;
+      margin-bottom: 4px;
+    }
+    .ex-id {
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      line-height: 1.4;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .s-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 11px 12px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .s-btn.accent {
+      background: rgba(56, 189, 248, 0.24);
+      border-color: rgba(125, 211, 252, 0.55);
+      color: #bae6fd;
+    }
+    .s-btn.success {
+      background: rgba(34, 197, 94, 0.24);
+      border-color: rgba(74, 222, 128, 0.55);
+      color: #bbf7d0;
+    }
+    .s-btn.danger {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(248, 113, 113, 0.45);
+      color: #fecaca;
+    }
+    .s-btn.full {
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    /* Settings Controls */
+    .setting-group {
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .setting-group:last-child { border-bottom: none; margin-bottom: 0; }
+    .setting-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .chip-opt {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip-opt.selected {
+      background: #0ea5e9;
+      border-color: #7dd3fc;
+      color: #ffffff;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #38bdf8;
+      margin: 4px 0 8px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: #ffffff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+    .switch input:checked + .slider { background: #0ea5e9; }
+    .switch input:checked + .slider::before { transform: translateX(20px); }
+
+    /* Vocabulary Quick List inside settings */
+    .search-input, .form-input, .form-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.86rem;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .form-select option {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .vocab-list {
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .vocab-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+    }
+    .vocab-item.current {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.15);
+    }
+    .vi-thumb {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .vi-thumb svg, .vi-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .vi-info { flex: 1; min-width: 0; }
+    .vi-top { font-size: 0.88rem; font-weight: 700; }
+    .vi-sub { font-size: 0.74rem; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .vi-del {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #f87171;
+      font-size: 0.85rem;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+    }
+
+    .helper-note {
+      font-size: 0.72rem;
+      color: #94a3b8;
+      line-height: 1.45;
+      margin-top: 6px;
+    }
+
+    .file-input-hidden { display: none; }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: max(24px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(15, 23, 42, 0.92);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 200;
+      max-width: 90vw;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Smooth word swap animation */
+    .fade-swap {
+      animation: wordSwap 0.24s ease;
+    }
+    @keyframes wordSwap {
+      from { opacity: 0.25; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Small phone adjustments (360px wide) */
+    @media (max-width: 375px) {
+      .glass-widget { padding: 16px 14px 14px; }
+      .art-frame { width: 74px; height: 74px; min-width: 74px; border-radius: 17px; }
+      .w-btn { font-size: 0.7rem; padding: 7px 4px; }
+    }
+  </style>
+</head>
+<body class="wp-aurora">
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <!-- Subtle corner button when Plain Widget Mode is active -->
+  <button class="corner-gear" id="btnCornerGear" title="Pengaturan Widget" aria-label="Pengaturan Widget">⚙</button>
+
+  <main class="stage">
+    <section class="widget-shell">
+      <div class="glass-widget" id="glassWidget">
+        <!-- Clock & Current Date -->
+        <header class="clock-header">
+          <div class="clock-block">
+            <div class="time-row">
+              <span class="clock-time" id="clockTime">00:00</span>
+              <span class="clock-sec" id="clockSec">00</span>
+              <span class="clock-ampm" id="clockAmPm" style="display:none;">AM</span>
+            </div>
+            <div class="clock-date" id="clockDate">Memuat tanggal...</div>
+          </div>
+          <div class="header-meta">
+            <span class="hsk-badge">HSK 5</span>
+            <span class="word-counter" id="wordCounter">1 / 40</span>
+          </div>
+        </header>
+
+        <div class="glass-divider"></div>
+
+        <!-- HSK 5 Card (Tap for full details & example sentence) -->
+        <div class="vocab-card" id="vocabCard" role="button" tabindex="0" aria-label="Lihat detail kosakata HSK 5">
+          <div class="art-frame" id="vocabArt"></div>
+          <div class="vocab-text">
+            <div class="vocab-top">
+              <span class="pos-tag" id="vocabPos">Kata Benda</span>
+              <span class="mastered-chip" id="masteredBadge" style="display:none;">✓ Hafal</span>
+            </div>
+            <div class="hanzi-line" id="vocabHanzi">风景</div>
+            <div class="pinyin-line" id="vocabPinyin">fēngjǐng</div>
+            <div class="arti-line" id="vocabArti">Pemandangan</div>
+            <div class="tap-hint">Ketuk kartu untuk contoh kalimat</div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="widget-actions">
+          <button class="w-btn" id="btnPrev" aria-label="Kata sebelumnya">‹ Lalu</button>
+          <button class="w-btn primary-pill" id="btnSpeak" aria-label="Dengarkan pelafalan">🔊 Dengar</button>
+          <button class="w-btn" id="btnRandom" aria-label="Pilih kata acak">🎲 Acak</button>
+          <button class="w-btn" id="btnNext" aria-label="Kata berikutnya">Lanjut ›</button>
+        </div>
+
+        <!-- Auto-rotate progress track -->
+        <div class="rotate-track" id="rotateTrack">
+          <div class="rotate-bar" id="rotateBar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minimal floating bar outside the widget -->
+    <div class="bottom-bar" id="bottomBar">
+      <button class="float-pill" id="btnFilterUnmastered">✓ Hafal: <span id="masteredCount">0</span>/<span id="totalCount">40</span></button>
+      <button class="float-pill" id="btnOpenSettings">⚙ Atur Widget</button>
+    </div>
+  </main>
+
+  <!-- Modal Detail Kosakata -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailHanzi">
+    <div class="modal-sheet">
+      <div class="sheet-head">
+        <span class="sheet-title">Detail Kosakata HSK 5</span>
+        <button class="icon-close" data-close="detailModal" aria-label="Tutup">✕</button>
+      </div>
+      <div class="detail-hero">
+        <div class="detail-art" id="detailArt"></div>
+        <div class="pos-tag" id="detailPos">Kata Benda</div>
+        <div class="detail-hanzi" id="detailHanzi">风景</div>
+        <div class="detail-pinyin" id="detailPinyin">fēngjǐng</div>
+        <div class="detail-arti" id="detailArti">Pemandangan</div>
+      </div>
+      <div class="example-box">
+        <div class="ex-label">Contoh Kalimat</div>
+        <div class="ex-zh" id="detailExZh"></div>
+        <div class="ex-py" id="detailExPy"></div>
+        <div class="ex-id" id="detailExId"></div>
+      </div>
+      <div class="btn-row">
+        <button class="s-btn accent" id="btnSpeakWordModal">🔊 Lafal Kata</button>
+        <button class="s-btn accent" id="btnSpeakSentenceModal">🔊 Lafal Kalimat</button>
+      </div>
+      <button class="s-btn full" id="btnToggleMastered">✓ Tandai Sudah Hafal</button>
+    </div>
+  </div>
+
+  <!-- Modal Pengaturan Widget -->
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-label="Pengaturan Widget">
+    <div class="modal-sheet">
+      <div class="sheet-head">
+        <span class="sheet-title">Pengaturan Widget Glass</span>
+        <button class="icon-close" data-close="settingsModal" aria-label="Tutup">✕</button>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label"><span>Tema Kaca</span></div>
+        <div class="chip-grid" id="themeChips">
+          <button class="chip-opt" data-theme="dark">Gelap Kaca</button>
+          <button class="chip-opt" data-theme="light">Putih Kaca</button>
+          <button class="chip-opt" data-theme="emerald">Zamrud</button>
+          <button class="chip-opt" data-theme="ocean">Samudra</button>
+          <button class="chip-opt" data-theme="sunset">Senja</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label"><span>Latar Belakang / Wallpaper</span></div>
+        <div class="chip-grid" id="wpChips">
+          <button class="chip-opt" data-wp="aurora">Aurora</button>
+          <button class="chip-opt" data-wp="zamrud">Zamrud</button>
+          <button class="chip-opt" data-wp="senja">Senja</button>
+          <button class="chip-opt" data-wp="es">Langit Es</button>
+          <button class="chip-opt" data-wp="amoled">Hitam AMOLED</button>
+          <button class="chip-opt" data-wp="transparent">Transparan</button>
+        </div>
+        <div class="btn-row" style="margin-top:9px;">
+          <button class="s-btn" id="btnUploadWallpaper">🖼 Unggah Foto</button>
+          <button class="s-btn" id="btnClearWallpaper">↺ Hapus Foto</button>
+        </div>
+        <input type="file" accept="image/*" id="wallpaperInput" class="file-input-hidden" />
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label"><span>Intensitas Blur</span><span id="lblBlur">18px</span></div>
+        <input type="range" id="rangeBlur" min="0" max="32" value="18" />
+        <div class="setting-label"><span>Transparansi Kaca</span><span id="lblOpacity">20%</span></div>
+        <input type="range" id="rangeOpacity" min="8" max="75" value="20" />
+        <div class="setting-label"><span>Lengkungan Sudut</span><span id="lblRadius">28px</span></div>
+        <input type="range" id="rangeRadius" min="12" max="40" value="28" />
+      </div>
+
+      <div class="setting-group">
+        <div class="toggle-row">
+          <span>Format Jam 24 Jam</span>
+          <label class="switch"><input type="checkbox" id="chk24h" checked /><span class="slider"></span></label>
+        </div>
+        <div class="toggle-row">
+          <span>Tampilkan Detik</span>
+          <label class="switch"><input type="checkbox" id="chkSec" checked /><span class="slider"></span></label>
+        </div>
+        <div class="toggle-row">
+          <span>Mode Widget Polos (Sembunyikan Tombol Bawah)</span>
+          <label class="switch"><input type="checkbox" id="chkPlain" /><span class="slider"></span></label>
+        </div>
+        <p class="helper-note">Tip: Saat dipasang di aplikasi Web Widget Android, aktifkan Mode Widget Polos atau tambahkan <b>?mode=widget</b> di belakang tautan web Anda.</p>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label"><span>Pergantian Kata Otomatis</span></div>
+        <div class="chip-grid" id="rotateChips">
+          <button class="chip-opt" data-rot="manual">Manual</button>
+          <button class="chip-opt" data-rot="daily">Kata Hari Ini</button>
+          <button class="chip-opt" data-rot="15">15 Detik</button>
+          <button class="chip-opt" data-rot="30">30 Detik</button>
+          <button class="chip-opt" data-rot="60">1 Menit</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label"><span>Daftar Kosakata (<span id="listCount">40</span>)</span></div>
+        <input type="text" class="search-input" id="searchVocab" placeholder="Cari hanzi, pinyin, atau arti..." />
+        <div class="vocab-list" id="vocabList"></div>
+        <button class="s-btn accent full" id="btnOpenAddModal">＋ Tambah Kosakata Baru</button>
+      </div>
+
+      <div class="setting-group" id="androidWidgetGroup">
+        <div class="setting-label"><span>Widget Layar Utama Android</span></div>
+        <button class="s-btn accent full" id="btnPinWidget">📌 Pasang Widget ke Layar Utama</button>
+        <p class="helper-note">Atau tekan lama area kosong di layar utama HP → pilih <b>Widget</b> → <b>Glass HSK 5</b>.</p>
+      </div>
+
+      <div class="setting-group">
+        <button class="s-btn danger full" id="btnResetAll">↺ Reset Semua Pengaturan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Tambah Kata Baru -->
+  <div class="modal-backdrop" id="addModal" role="dialog" aria-modal="true" aria-label="Tambah Kosakata">
+    <div class="modal-sheet">
+      <div class="sheet-head">
+        <span class="sheet-title">Tambah Kosakata HSK 5</span>
+        <button class="icon-close" data-close="addModal" aria-label="Tutup">✕</button>
+      </div>
+      <form id="addWordForm">
+        <label class="form-label" for="inHanzi">Hanzi *</label>
+        <input class="form-input" id="inHanzi" required placeholder="Contoh: 坚持" />
+
+        <label class="form-label" for="inPinyin">Pinyin *</label>
+        <input class="form-input" id="inPinyin" required placeholder="Contoh: jiānchí" />
+
+        <label class="form-label" for="inArti">Arti (Bahasa Indonesia) *</label>
+        <input class="form-input" id="inArti" required placeholder="Contoh: Konsisten / Bertahan" />
+
+        <label class="form-label" for="inPos">Kelas Kata</label>
+        <select class="form-select" id="inPos">
+          <option value="Kata Benda">Kata Benda</option>
+          <option value="Kata Kerja">Kata Kerja</option>
+          <option value="Kata Sifat">Kata Sifat</option>
+          <option value="Kata Keterangan">Kata Keterangan</option>
+          <option value="Ungkapan">Ungkapan</option>
+        </select>
+
+        <label class="form-label" for="inExZh">Contoh Kalimat (Mandarin)</label>
+        <input class="form-input" id="inExZh" placeholder="Opsional" />
+
+        <label class="form-label" for="inExPy">Pinyin Kalimat</label>
+        <input class="form-input" id="inExPy" placeholder="Opsional" />
+
+        <label class="form-label" for="inExId">Terjemahan Kalimat (Bahasa Indonesia)</label>
+        <input class="form-input" id="inExId" placeholder="Opsional" />
+
+        <label class="form-label" for="inImgUrl">URL Gambar / Foto (Opsional)</label>
+        <input class="form-input" id="inImgUrl" placeholder="https://... (kosongkan untuk ikon otomatis)" />
+
+        <button type="button" class="s-btn full" id="btnPickWordImg" style="margin-bottom:8px;">📷 Atau Unggah Foto dari HP</button>
+        <input type="file" accept="image/*" id="wordImgInput" class="file-input-hidden" />
+        <p class="helper-note" id="wordImgStatus" style="margin-top:-4px;margin-bottom:10px;"></p>
+
+        <button type="submit" class="s-btn accent full">✓ Simpan Kosakata</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const BASE_VOCAB = [{"id": 1, "hanzi": "风景", "pinyin": "fēngjǐng", "pos": "Kata Benda", "arti": "Pemandangan", "example": "这里的山海风景非常迷人。", "example_pinyin": "Zhèlǐ de shānhǎi fēngjǐng fēicháng mírén.", "example_id": "Pemandangan gunung dan laut di sini sangat memukau.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g1a\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#38bdf8\"/><stop offset=\"65%\" stop-color=\"#fef3c7\"/><stop offset=\"100%\" stop-color=\"#fdba74\"/></linearGradient><linearGradient id=\"g1b\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#0f766e\"/><stop offset=\"100%\" stop-color=\"#134e4a\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g1a)\"/><circle cx=\"84\" cy=\"34\" r=\"14\" fill=\"#fde047\"/><circle cx=\"84\" cy=\"34\" r=\"19\" fill=\"#fde047\" opacity=\".3\"/><path d=\"M0 78 L34 40 L60 72 L86 44 L120 78 L120 120 L0 120 Z\" fill=\"#1e3a5f\"/><path d=\"M34 40 L43 52 L34 49 L25 53 Z\" fill=\"#f8fafc\" opacity=\".9\"/><path d=\"M86 44 L94 54 L86 52 L79 55 Z\" fill=\"#f8fafc\" opacity=\".85\"/><path d=\"M0 84 Q30 74 60 84 T120 82 L120 120 L0 120 Z\" fill=\"url(#g1b)\"/><ellipse cx=\"84\" cy=\"96\" rx=\"18\" ry=\"3.5\" fill=\"#fef08a\" opacity=\".6\"/><ellipse cx=\"78\" cy=\"105\" rx=\"11\" ry=\"2.2\" fill=\"#fde68a\" opacity=\".45\"/><path d=\"M18 86 L24 68 L30 86 Z\" fill=\"#064e3b\"/><rect x=\"22.8\" y=\"86\" width=\"2.4\" height=\"6\" fill=\"#451a03\"/></svg>"}, {"id": 2, "hanzi": "效率", "pinyin": "xiàolǜ", "pos": "Kata Benda", "arti": "Efisiensi", "example": "合理安排时间可以提高工作效率。", "example_pinyin": "Hélǐ ānpái shíjiān kěyǐ tígāo gōngzuò xiàolǜ.", "example_id": "Mengatur waktu dengan tepat dapat meningkatkan efisiensi kerja.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g2\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#0f172a\"/><stop offset=\"100%\" stop-color=\"#1e40af\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g2)\"/><path d=\"M24 76 A36 36 0 0 1 96 76\" fill=\"none\" stroke=\"#334155\" stroke-width=\"11\" stroke-linecap=\"round\"/><path d=\"M24 76 A36 36 0 0 1 88 52\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"11\" stroke-linecap=\"round\"/><path d=\"M74 43 A36 36 0 0 1 96 76\" fill=\"none\" stroke=\"#4ade80\" stroke-width=\"11\" stroke-linecap=\"round\" opacity=\".9\"/><polygon points=\"62,22 44,62 60,62 54,96 78,52 61,52\" fill=\"#facc15\" stroke=\"#fef9c3\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"28\" cy=\"96\" r=\"5\" fill=\"#38bdf8\" opacity=\".6\"/><circle cx=\"92\" cy=\"96\" r=\"5\" fill=\"#4ade80\" opacity=\".7\"/><rect x=\"42\" y=\"99\" width=\"36\" height=\"5\" rx=\"2.5\" fill=\"#94a3b8\" opacity=\".5\"/></svg>"}, {"id": 3, "hanzi": "目标", "pinyin": "mùbiāo", "pos": "Kata Benda", "arti": "Target / Tujuan", "example": "每个人心中都应该有一个清晰的目标。", "example_pinyin": "Měi gè rén xīnzhōng dōu yīnggāi yǒu yí gè qīngxī de mùbiāo.", "example_id": "Setiap orang seharusnya memiliki tujuan yang jelas di dalam hati.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g3\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#fff1f2\"/><stop offset=\"100%\" stop-color=\"#ffe4e6\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g3)\"/><circle cx=\"56\" cy=\"64\" r=\"38\" fill=\"#e11d48\"/><circle cx=\"56\" cy=\"64\" r=\"28\" fill=\"#ffffff\"/><circle cx=\"56\" cy=\"64\" r=\"19\" fill=\"#f43f5e\"/><circle cx=\"56\" cy=\"64\" r=\"9.5\" fill=\"#fef08a\"/><circle cx=\"56\" cy=\"64\" r=\"4.5\" fill=\"#be123c\"/><line x1=\"56\" y1=\"64\" x2=\"98\" y2=\"24\" stroke=\"#0f172a\" stroke-width=\"4\" stroke-linecap=\"round\"/><polygon points=\"96,26 105,15 95,18\" fill=\"#0ea5e9\"/><polygon points=\"96,26 108,24 99,30\" fill=\"#0284c7\"/><polygon points=\"56,64 65,61 59,55\" fill=\"#334155\"/><circle cx=\"24\" cy=\"24\" r=\"4\" fill=\"#fb7185\" opacity=\".5\"/></svg>"}, {"id": 4, "hanzi": "设备", "pinyin": "shèbèi", "pos": "Kata Benda", "arti": "Peralatan / Mesin", "example": "工厂最近引进了一批新设备。", "example_pinyin": "Gōngchǎng zuìjìn yǐnjìn le yì pī xīn shèbèi.", "example_id": "Pabrik baru-baru ini mendatangkan sejumlah peralatan baru.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g4\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#1e293b\"/><stop offset=\"100%\" stop-color=\"#334155\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g4)\"/><g transform=\"translate(46,56)\" fill=\"#38bdf8\"><circle r=\"20\"/><rect x=\"-4\" y=\"-27\" width=\"8\" height=\"9\" rx=\"2\"/><rect x=\"-4\" y=\"18\" width=\"8\" height=\"9\" rx=\"2\"/><rect x=\"-27\" y=\"-4\" width=\"9\" height=\"8\" rx=\"2\"/><rect x=\"18\" y=\"-4\" width=\"9\" height=\"8\" rx=\"2\"/><g transform=\"rotate(45)\"><rect x=\"-4\" y=\"-27\" width=\"8\" height=\"9\" rx=\"2\"/><rect x=\"-4\" y=\"18\" width=\"8\" height=\"9\" rx=\"2\"/><rect x=\"-27\" y=\"-4\" width=\"9\" height=\"8\" rx=\"2\"/><rect x=\"18\" y=\"-4\" width=\"9\" height=\"8\" rx=\"2\"/></g><circle r=\"9\" fill=\"#0f172a\"/></g><g transform=\"translate(81,82)\" fill=\"#fbbf24\"><circle r=\"13\"/><rect x=\"-3\" y=\"-18\" width=\"6\" height=\"6\" rx=\"1.5\"/><rect x=\"-3\" y=\"12\" width=\"6\" height=\"6\" rx=\"1.5\"/><rect x=\"-18\" y=\"-3\" width=\"6\" height=\"6\" rx=\"1.5\"/><rect x=\"12\" y=\"-3\" width=\"6\" height=\"6\" rx=\"1.5\"/><g transform=\"rotate(45)\"><rect x=\"-3\" y=\"-18\" width=\"6\" height=\"6\" rx=\"1.5\"/><rect x=\"-3\" y=\"12\" width=\"6\" height=\"6\" rx=\"1.5\"/><rect x=\"-18\" y=\"-3\" width=\"6\" height=\"6\" rx=\"1.5\"/><rect x=\"12\" y=\"-3\" width=\"6\" height=\"6\" rx=\"1.5\"/></g><circle r=\"5.5\" fill=\"#0f172a\"/></g><rect x=\"68\" y=\"20\" width=\"32\" height=\"22\" rx=\"5\" fill=\"#0f172a\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"77\" cy=\"31\" r=\"3\" fill=\"#4ade80\"/><circle cx=\"86\" cy=\"31\" r=\"3\" fill=\"#facc15\"/><circle cx=\"94\" cy=\"31\" r=\"3\" fill=\"#f87171\"/></svg>"}, {"id": 5, "hanzi": "能源", "pinyin": "néngyuán", "pos": "Kata Benda", "arti": "Energi", "example": "开发清洁能源对未来非常重要。", "example_pinyin": "Kāifā qīngjié néngyuán duì wèilái fēicháng zhòngyào.", "example_id": "Mengembangkan energi bersih sangat penting bagi masa depan.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g5\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#065f46\"/><stop offset=\"100%\" stop-color=\"#022c22\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g5)\"/><circle cx=\"88\" cy=\"28\" r=\"14\" fill=\"#fde047\" opacity=\".9\"/><line x1=\"36\" y1=\"42\" x2=\"36\" y2=\"100\" stroke=\"#e2e8f0\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"36\" cy=\"42\" r=\"4\" fill=\"#cbd5e1\"/><path d=\"M36 42 L32 16 L40 20 Z\" fill=\"#f8fafc\"/><path d=\"M36 42 L14 55 L20 60 Z\" fill=\"#f8fafc\"/><path d=\"M36 42 L58 55 L52 49 Z\" fill=\"#f8fafc\"/><polygon points=\"56,74 102,74 108,98 50,98\" fill=\"#0284c7\" stroke=\"#bae6fd\" stroke-width=\"2\"/><line x1=\"69\" y1=\"74\" x2=\"66\" y2=\"98\" stroke=\"#bae6fd\" stroke-width=\"1.5\"/><line x1=\"87\" y1=\"74\" x2=\"90\" y2=\"98\" stroke=\"#bae6fd\" stroke-width=\"1.5\"/><line x1=\"53\" y1=\"86\" x2=\"105\" y2=\"86\" stroke=\"#bae6fd\" stroke-width=\"1.5\"/><polygon points=\"75,40 67,56 75,56 72,69 84,52 75,52\" fill=\"#4ade80\"/></svg>"}, {"id": 6, "hanzi": "质量", "pinyin": "zhìliàng", "pos": "Kata Benda", "arti": "Kualitas / Mutu", "example": "这家公司一直严格控制产品质量。", "example_pinyin": "Zhè jiā gōngsī yìzhí yángé kòngzhì chǎnpǐn zhìliàng.", "example_id": "Perusahaan ini selalu mengontrol kualitas produk dengan ketat.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g6a\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#1e1b4b\"/><stop offset=\"100%\" stop-color=\"#312e81\"/></linearGradient><linearGradient id=\"g6b\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#fde047\"/><stop offset=\"100%\" stop-color=\"#d97706\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g6a)\"/><path d=\"M60 18 L94 30 L94 58 C94 82 78 96 60 105 C42 96 26 82 26 58 L26 30 Z\" fill=\"url(#g6b)\" stroke=\"#fef9c3\" stroke-width=\"2.5\"/><path d=\"M60 28 L84 37 L84 57 C84 74 72 86 60 93 C48 86 36 74 36 57 L36 37 Z\" fill=\"#0f766e\"/><path d=\"M46 60 L56 70 L76 48\" fill=\"none\" stroke=\"#fef9c3\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"3\" fill=\"#fde047\" opacity=\".7\"/><circle cx=\"96\" cy=\"24\" r=\"2.5\" fill=\"#fef08a\" opacity=\".8\"/><circle cx=\"92\" cy=\"96\" r=\"3\" fill=\"#fde047\" opacity=\".5\"/></svg>"}, {"id": 7, "hanzi": "平衡", "pinyin": "pínghéng", "pos": "Kata Benda", "arti": "Keseimbangan", "example": "工作和生活之间需要保持平衡。", "example_pinyin": "Gōngzuò hé shēnghuó zhījiān xūyào bǎochí pínghéng.", "example_id": "Di antara pekerjaan dan kehidupan perlu menjaga keseimbangan.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g7\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#f0fdfa\"/><stop offset=\"100%\" stop-color=\"#ccfbf1\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g7)\"/><rect x=\"36\" y=\"96\" width=\"48\" height=\"8\" rx=\"4\" fill=\"#0f766e\"/><rect x=\"56\" y=\"28\" width=\"8\" height=\"70\" rx=\"4\" fill=\"#0d9488\"/><circle cx=\"60\" cy=\"26\" r=\"7\" fill=\"#f59e0b\"/><rect x=\"20\" y=\"34\" width=\"80\" height=\"6\" rx=\"3\" fill=\"#0f766e\"/><line x1=\"28\" y1=\"40\" x2=\"16\" y2=\"70\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"28\" y1=\"40\" x2=\"40\" y2=\"70\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M12 70 Q28 84 44 70 Z\" fill=\"#f59e0b\"/><line x1=\"92\" y1=\"40\" x2=\"80\" y2=\"70\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"92\" y1=\"40\" x2=\"104\" y2=\"70\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M76 70 Q92 84 108 70 Z\" fill=\"#0284c7\"/><circle cx=\"28\" cy=\"63\" r=\"6\" fill=\"#0284c7\"/><circle cx=\"92\" cy=\"63\" r=\"6\" fill=\"#f59e0b\"/></svg>"}, {"id": 8, "hanzi": "合作", "pinyin": "hézuò", "pos": "Kata Kerja", "arti": "Bekerja Sama", "example": "只有互相合作，团队才能成功。", "example_pinyin": "Zhǐyǒu hùxiāng hézuò, tuánduì cáinéng chénggōng.", "example_id": "Hanya dengan saling bekerja sama, tim dapat meraih keberhasilan.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g8\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#eff6ff\"/><stop offset=\"100%\" stop-color=\"#dbeafe\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g8)\"/><path d=\"M18 38 H56 V50 A9 9 0 1 1 56 68 V84 H18 Z\" fill=\"#2563eb\"/><path d=\"M64 38 H102 V84 H64 V68 A9 9 0 1 0 64 50 Z\" fill=\"#f59e0b\" opacity=\".95\"/><circle cx=\"37\" cy=\"61\" r=\"7\" fill=\"#bfdbfe\"/><circle cx=\"84\" cy=\"61\" r=\"7\" fill=\"#fef3c7\"/><circle cx=\"60\" cy=\"24\" r=\"5\" fill=\"#22c55e\"/><path d=\"M51 24 L42 32 M69 24 L78 32\" stroke=\"#22c55e\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></svg>"}, {"id": 9, "hanzi": "独立", "pinyin": "dúlì", "pos": "Kata Sifat", "arti": "Mandiri", "example": "他从小就学会了独立解决问题。", "example_pinyin": "Tā cóngxiǎo jiù xuéhuì le dúlì jiějué wèntí.", "example_id": "Sejak kecil ia sudah belajar menyelesaikan masalah secara mandiri.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g9\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#0c4a6e\"/><stop offset=\"70%\" stop-color=\"#0284c7\"/><stop offset=\"100%\" stop-color=\"#0f172a\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g9)\"/><polygon points=\"62,28 118,12 118,46\" fill=\"#fef08a\" opacity=\".28\"/><polygon points=\"58,28 2,16 2,40\" fill=\"#fef08a\" opacity=\".2\"/><path d=\"M22 96 Q60 72 98 96 Z\" fill=\"#334155\"/><path d=\"M0 98 Q30 90 60 98 T120 98 L120 120 L0 120 Z\" fill=\"#0ea5e9\"/><polygon points=\"51,88 54,38 66,38 69,88\" fill=\"#f8fafc\"/><polygon points=\"52.6,64 67.4,64 68,74 52,74\" fill=\"#e11d48\"/><polygon points=\"53.5,48 66.5,48 67,56 53,56\" fill=\"#e11d48\"/><rect x=\"52\" y=\"29\" width=\"16\" height=\"9\" rx=\"2\" fill=\"#fde047\"/><path d=\"M49 29 L60 18 L71 29 Z\" fill=\"#dc2626\"/></svg>"}, {"id": 10, "hanzi": "鼓励", "pinyin": "gǔlì", "pos": "Kata Kerja", "arti": "Menyemangati", "example": "老师的鼓励让我更有信心了。", "example_pinyin": "Lǎoshī de gǔlì ràng wǒ gèng yǒu xìnxīn le.", "example_id": "Semangat dari guru membuatku jauh lebih percaya diri.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g10\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#fef3c7\"/><stop offset=\"100%\" stop-color=\"#fde68a\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g10)\"/><polygon points=\"34,54 78,26 78,86 34,68\" fill=\"#ef4444\"/><rect x=\"20\" y=\"53\" width=\"16\" height=\"16\" rx=\"4\" fill=\"#1e293b\"/><rect x=\"33\" y=\"68\" width=\"10\" height=\"22\" rx=\"4\" transform=\"rotate(-10 38 78)\" fill=\"#0f172a\"/><ellipse cx=\"78\" cy=\"56\" rx=\"6\" ry=\"30\" fill=\"#fca5a5\" stroke=\"#b91c1c\" stroke-width=\"2\"/><path d=\"M90 36 L104 28 M94 56 L109 56 M90 76 L104 84\" stroke=\"#f59e0b\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><polygon points=\"28,28 31,35 38,35 32,40 34,47 28,43 22,47 24,40 18,35 25,35\" fill=\"#f59e0b\"/></svg>"}, {"id": 11, "hanzi": "欣赏", "pinyin": "xīnshǎng", "pos": "Kata Kerja", "arti": "Mengapresiasi", "example": "我很欣赏他做事认真的态度。", "example_pinyin": "Wǒ hěn xīnshǎng tā zuòshì rènzhēn de tàidù.", "example_id": "Saya sangat mengapresiasi sikap seriusnya dalam bekerja.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g11\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#f5f3ff\"/><stop offset=\"100%\" stop-color=\"#ddd6fe\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g11)\"/><rect x=\"18\" y=\"24\" width=\"84\" height=\"66\" rx=\"6\" fill=\"#78350f\"/><rect x=\"25\" y=\"31\" width=\"70\" height=\"52\" rx=\"2\" fill=\"#f97316\"/><circle cx=\"76\" cy=\"48\" r=\"9\" fill=\"#fef08a\"/><path d=\"M25 70 L46 48 L62 64 L78 52 L95 72 L95 83 L25 83 Z\" fill=\"#4c1d95\"/><path d=\"M25 77 Q60 69 95 78 L95 83 L25 83 Z\" fill=\"#0ea5e9\"/><path d=\"M60 97 L66 105 L60 113 L54 105 Z\" fill=\"#f43f5e\" opacity=\".8\"/><circle cx=\"48\" cy=\"105\" r=\"2.5\" fill=\"#7c3aed\"/><circle cx=\"72\" cy=\"105\" r=\"2.5\" fill=\"#7c3aed\"/></svg>"}, {"id": 12, "hanzi": "纪念", "pinyin": "jìniàn", "pos": "Kata Kerja", "arti": "Memperingati", "example": "我们拍了一张合照来纪念这次旅行。", "example_pinyin": "Wǒmen pāi le yì zhāng hézhào lái jìniàn zhè cì lǚxíng.", "example_id": "Kami mengambil satu foto bersama untuk mengenang perjalanan ini.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g12\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#fdf2f8\"/><stop offset=\"100%\" stop-color=\"#fce7f3\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g12)\"/><g transform=\"rotate(-7 60 60)\"><rect x=\"24\" y=\"18\" width=\"72\" height=\"84\" rx=\"5\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><rect x=\"31\" y=\"25\" width=\"58\" height=\"52\" rx=\"2\" fill=\"#38bdf8\"/><circle cx=\"72\" cy=\"40\" r=\"7\" fill=\"#fde047\"/><path d=\"M31 66 L48 48 L64 62 L76 52 L89 67 L89 77 L31 77 Z\" fill=\"#0f766e\"/><path d=\"M60 88 C55 82 47 85 52 93 L60 99 L68 93 C73 85 65 82 60 88 Z\" fill=\"#ec4899\"/></g><rect x=\"52\" y=\"12\" width=\"22\" height=\"9\" rx=\"2\" fill=\"#fbbf24\" opacity=\".8\" transform=\"rotate(8 63 16)\"/></svg>"}, {"id": 13, "hanzi": "营养", "pinyin": "yíngyǎng", "pos": "Kata Benda", "arti": "Nutrisi / Gizi", "example": "早餐要吃得丰富，保证营养均衡。", "example_pinyin": "Zǎocān yào chī de fēngfù, bǎozhèng yíngyǎng jūnhéng.", "example_id": "Sarapan harus bergizi lengkap agar asupan nutrisi tetap seimbang.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g13\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#ecfccb\"/><stop offset=\"100%\" stop-color=\"#bbf7d0\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g13)\"/><ellipse cx=\"44\" cy=\"54\" rx=\"14\" ry=\"18\" fill=\"#15803d\"/><ellipse cx=\"44\" cy=\"55\" rx=\"9\" ry=\"13\" fill=\"#bef264\"/><circle cx=\"44\" cy=\"59\" r=\"5\" fill=\"#78350f\"/><circle cx=\"72\" cy=\"52\" r=\"14\" fill=\"#ef4444\"/><path d=\"M69 39 Q73 31 79 34\" stroke=\"#15803d\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"58\" cy=\"40\" r=\"9\" fill=\"#fb923c\"/><path d=\"M22 62 C22 92 98 92 98 62 Z\" fill=\"#f8fafc\" stroke=\"#0f766e\" stroke-width=\"3\"/><rect x=\"44\" y=\"88\" width=\"32\" height=\"7\" rx=\"3.5\" fill=\"#0f766e\"/></svg>"}, {"id": 14, "hanzi": "趋势", "pinyin": "qūshì", "pos": "Kata Benda", "arti": "Tren / Arah", "example": "绿色发展已经成为全球的重要趋势。", "example_pinyin": "Lǜsè fāzhǎn yǐjīng chéngwéi quánqiú de zhòngyào qūshì.", "example_id": "Pembangunan hijau telah menjadi tren penting di seluruh dunia.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g14\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#0f172a\"/><stop offset=\"100%\" stop-color=\"#1e293b\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g14)\"/><line x1=\"20\" y1=\"94\" x2=\"100\" y2=\"94\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"20\" y1=\"24\" x2=\"20\" y2=\"94\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"28\" y=\"72\" width=\"12\" height=\"22\" rx=\"3\" fill=\"#38bdf8\" opacity=\".4\"/><rect x=\"46\" y=\"60\" width=\"12\" height=\"34\" rx=\"3\" fill=\"#38bdf8\" opacity=\".55\"/><rect x=\"64\" y=\"48\" width=\"12\" height=\"46\" rx=\"3\" fill=\"#22d3ee\" opacity=\".7\"/><rect x=\"82\" y=\"34\" width=\"12\" height=\"60\" rx=\"3\" fill=\"#4ade80\" opacity=\".8\"/><polyline points=\"26,76 48,58 66,52 92,26\" fill=\"none\" stroke=\"#facc15\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"97,21 82,25 91,34\" fill=\"#facc15\"/><circle cx=\"48\" cy=\"58\" r=\"4\" fill=\"#ffffff\"/><circle cx=\"66\" cy=\"52\" r=\"4\" fill=\"#ffffff\"/></svg>"}, {"id": 15, "hanzi": "挑战", "pinyin": "tiǎozhàn", "pos": "Kata Benda", "arti": "Tantangan", "example": "面对新的挑战，我们要保持冷静。", "example_pinyin": "Miànduì xīn de tiǎozhàn, wǒmen yào bǎochí lěngjìng.", "example_id": "Dalam menghadapi tantangan baru, kita harus tetap tenang.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g15\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#451a03\"/><stop offset=\"100%\" stop-color=\"#b45309\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g15)\"/><polygon points=\"10,104 44,58 62,76 80,36 112,104\" fill=\"#1e293b\"/><polygon points=\"80,36 88,52 79,48 72,54\" fill=\"#f8fafc\" opacity=\".9\"/><line x1=\"80\" y1=\"16\" x2=\"80\" y2=\"38\" stroke=\"#fef08a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"80,16 100,22 80,29\" fill=\"#ef4444\"/><path d=\"M26 70 Q44 38 72 24\" fill=\"none\" stroke=\"#fde047\" stroke-width=\"3\" stroke-dasharray=\"5 5\" stroke-linecap=\"round\"/></svg>"}, {"id": 16, "hanzi": "启发", "pinyin": "qǐfā", "pos": "Kata Kerja", "arti": "Menginspirasi", "example": "这本书给了我很多新的启发。", "example_pinyin": "Zhè běn shū gěi le wǒ hěn duō xīn de qǐfā.", "example_id": "Buku ini memberi saya banyak inspirasi baru.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g16\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#1e1b4b\"/><stop offset=\"100%\" stop-color=\"#4c1d95\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g16)\"/><circle cx=\"60\" cy=\"52\" r=\"32\" fill=\"#fde047\" opacity=\".22\"/><path d=\"M60 26 C44 26 34 38 34 52 C34 62 41 70 46 76 V84 H74 V76 C79 70 86 62 86 52 C86 38 76 26 60 26 Z\" fill=\"#facc15\"/><rect x=\"48\" y=\"84\" width=\"24\" height=\"6\" rx=\"2\" fill=\"#cbd5e1\"/><rect x=\"51\" y=\"92\" width=\"18\" height=\"6\" rx=\"2\" fill=\"#94a3b8\"/><path d=\"M52 54 Q60 44 68 54\" fill=\"none\" stroke=\"#fef9c3\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"60\" y1=\"12\" x2=\"60\" y2=\"20\" stroke=\"#fde047\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"22\" y1=\"52\" x2=\"14\" y2=\"52\" stroke=\"#fde047\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"98\" y1=\"52\" x2=\"106\" y2=\"52\" stroke=\"#fde047\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"32\" y1=\"26\" x2=\"26\" y2=\"20\" stroke=\"#fde047\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"88\" y1=\"26\" x2=\"94\" y2=\"20\" stroke=\"#fde047\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>"}, {"id": 17, "hanzi": "收获", "pinyin": "shōuhuò", "pos": "Kata Benda", "arti": "Hasil / Panen", "example": "这一年的努力终于有了丰富的收获。", "example_pinyin": "Zhè yì nián de nǔlì zhōngyú yǒu le fēngfù de shōuhuò.", "example_id": "Kerja keras tahun ini akhirnya membuahkan hasil yang berlimpah.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g17\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#fef9c3\"/><stop offset=\"100%\" stop-color=\"#fde047\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g17)\"/><path d=\"M26 60 Q60 100 94 60 Z\" fill=\"#92400e\"/><rect x=\"24\" y=\"56\" width=\"72\" height=\"9\" rx=\"4.5\" fill=\"#b45309\"/><circle cx=\"44\" cy=\"48\" r=\"11\" fill=\"#dc2626\"/><circle cx=\"66\" cy=\"44\" r=\"12\" fill=\"#f97316\"/><circle cx=\"80\" cy=\"52\" r=\"9\" fill=\"#16a34a\"/><path d=\"M56 30 Q62 18 72 22\" stroke=\"#15803d\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M28 56 Q20 34 32 22\" stroke=\"#d97706\" stroke-width=\"3\" fill=\"none\"/><ellipse cx=\"26\" cy=\"36\" rx=\"5\" ry=\"3\" fill=\"#ca8a04\" transform=\"rotate(-30 26 36)\"/><ellipse cx=\"32\" cy=\"27\" rx=\"5\" ry=\"3\" fill=\"#ca8a04\" transform=\"rotate(-20 32 27)\"/></svg>"}, {"id": 18, "hanzi": "信任", "pinyin": "xìnrèn", "pos": "Kata Benda", "arti": "Kepercayaan", "example": "朋友之间最重要的是真诚和信任。", "example_pinyin": "Péngyou zhījiān zuì zhòngyào de shì zhēnchéng hé xìnrèn.", "example_id": "Hal terpenting di antara sahabat adalah ketulusan dan kepercayaan.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g18\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#e0f2fe\"/><stop offset=\"100%\" stop-color=\"#bae6fd\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g18)\"/><path d=\"M18 66 L44 50 L62 66 L46 84 Z\" fill=\"#0284c7\"/><path d=\"M102 66 L76 50 L58 66 L74 84 Z\" fill=\"#f59e0b\"/><path d=\"M48 64 Q60 54 72 64 Q60 78 48 64 Z\" fill=\"#fef3c7\" stroke=\"#0f172a\" stroke-width=\"2\"/><path d=\"M60 32 C54 24 42 28 48 39 L60 49 L72 39 C78 28 66 24 60 32 Z\" fill=\"#ef4444\"/><rect x=\"16\" y=\"60\" width=\"12\" height=\"32\" rx=\"4\" transform=\"rotate(-24 22 76)\" fill=\"#1e3a8a\"/><rect x=\"92\" y=\"60\" width=\"12\" height=\"32\" rx=\"4\" transform=\"rotate(24 98 76)\" fill=\"#b45309\"/></svg>"}, {"id": 19, "hanzi": "细节", "pinyin": "xìjié", "pos": "Kata Benda", "arti": "Detail / Rincian", "example": "成功往往取决于你是否注意细节。", "example_pinyin": "Chénggōng wǎngwǎng qǔjué yú nǐ shìfǒu zhùyì xìjié.", "example_id": "Keberhasilan sering kali bergantung pada apakah Anda memperhatikan detail.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g19\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#f8fafc\"/><stop offset=\"100%\" stop-color=\"#e2e8f0\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g19)\"/><path d=\"M26 78 C24 42 54 28 76 30 C74 58 56 80 26 78 Z\" fill=\"#22c55e\" opacity=\".45\"/><line x1=\"72\" y1=\"74\" x2=\"98\" y2=\"100\" stroke=\"#334155\" stroke-width=\"11\" stroke-linecap=\"round\"/><circle cx=\"52\" cy=\"54\" r=\"26\" fill=\"#e0f2fe\" stroke=\"#0f172a\" stroke-width=\"6\"/><path d=\"M36 62 C36 44 50 38 66 40 C64 56 54 66 36 62 Z\" fill=\"#16a34a\"/><line x1=\"39\" y1=\"61\" x2=\"62\" y2=\"42\" stroke=\"#dcfce7\" stroke-width=\"2\"/><line x1=\"46\" y1=\"54\" x2=\"43\" y2=\"44\" stroke=\"#dcfce7\" stroke-width=\"1.5\"/><line x1=\"53\" y1=\"49\" x2=\"58\" y2=\"57\" stroke=\"#dcfce7\" stroke-width=\"1.5\"/><path d=\"M40 42 A14 14 0 0 1 56 36\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>"}, {"id": 20, "hanzi": "规律", "pinyin": "guīlǜ", "pos": "Kata Benda", "arti": "Pola / Teratur", "example": "养成规律的作息习惯有益健康。", "example_pinyin": "Yǎngchéng guīlǜ de zuòxī xíguàn yǒuyì jiànkāng.", "example_id": "Membiasakan pola istirahat dan aktivitas yang teratur baik bagi kesehatan.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g20\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#172554\"/><stop offset=\"100%\" stop-color=\"#1e3a8a\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g20)\"/><ellipse cx=\"60\" cy=\"60\" rx=\"44\" ry=\"18\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.5\" transform=\"rotate(-25 60 60)\" opacity=\".7\"/><ellipse cx=\"60\" cy=\"60\" rx=\"44\" ry=\"18\" fill=\"none\" stroke=\"#a78bfa\" stroke-width=\"2.5\" transform=\"rotate(25 60 60)\" opacity=\".7\"/><circle cx=\"60\" cy=\"60\" r=\"14\" fill=\"#fbbf24\"/><circle cx=\"95\" cy=\"40\" r=\"6\" fill=\"#38bdf8\"/><circle cx=\"25\" cy=\"40\" r=\"5\" fill=\"#c084fc\"/><circle cx=\"30\" cy=\"84\" r=\"4\" fill=\"#4ade80\"/><path d=\"M22 98 Q36 88 50 98 T78 98 T106 98\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>"}, {"id": 21, "hanzi": "优势", "pinyin": "yōushì", "pos": "Kata Benda", "arti": "Keunggulan", "example": "团队合作是我们最大的竞争优势。", "example_pinyin": "Tuánduì hézuò shì wǒmen zuìdà de jìngzhēng yōushì.", "example_id": "Kerja sama tim adalah keunggulan kompetitif terbesar kami.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g21\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#3b0764\"/><stop offset=\"100%\" stop-color=\"#6b21a8\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g21)\"/><path d=\"M38 28 H82 V52 C82 68 72 78 60 78 C48 78 38 68 38 52 Z\" fill=\"#facc15\"/><path d=\"M38 36 H26 C26 50 32 58 38 58\" fill=\"none\" stroke=\"#facc15\" stroke-width=\"5\"/><path d=\"M82 36 H94 C94 50 88 58 82 58\" fill=\"none\" stroke=\"#facc15\" stroke-width=\"5\"/><rect x=\"54\" y=\"76\" width=\"12\" height=\"14\" fill=\"#eab308\"/><rect x=\"38\" y=\"90\" width=\"44\" height=\"10\" rx=\"3\" fill=\"#ca8a04\"/><polygon points=\"60,38 63,46 72,46 65,51 68,60 60,55 52,60 55,51 48,46 57,46\" fill=\"#fef9c3\"/></svg>"}, {"id": 22, "hanzi": "克服", "pinyin": "kèfú", "pos": "Kata Kerja", "arti": "Mengatasi", "example": "只要坚持，我们就一定能克服困难。", "example_pinyin": "Zhǐyào jiānchí, wǒmen jiù yídìng néng kèfú kùnnan.", "example_id": "Selama konsisten, kita pasti dapat mengatasi kesulitan.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g22\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#064e3b\"/><stop offset=\"100%\" stop-color=\"#0f766e\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g22)\"/><rect x=\"50\" y=\"54\" width=\"20\" height=\"48\" rx=\"3\" fill=\"#ef4444\"/><rect x=\"46\" y=\"54\" width=\"28\" height=\"9\" rx=\"2\" fill=\"#f8fafc\"/><rect x=\"46\" y=\"74\" width=\"28\" height=\"9\" rx=\"2\" fill=\"#f8fafc\"/><path d=\"M18 82 Q58 6 100 46\" fill=\"none\" stroke=\"#fde047\" stroke-width=\"6\" stroke-linecap=\"round\"/><polygon points=\"104,50 90,48 99,36\" fill=\"#fde047\"/><circle cx=\"22\" cy=\"88\" r=\"5\" fill=\"#4ade80\"/></svg>"}, {"id": 23, "hanzi": "资源", "pinyin": "zīyuán", "pos": "Kata Benda", "arti": "Sumber Daya", "example": "我们应该珍惜并合理利用自然资源。", "example_pinyin": "Wǒmen yīnggāi zhēnxī bìng hélǐ lìyòng zìrán zīyuán.", "example_id": "Kita sebaiknya menghargai dan memanfaatkan sumber daya alam secara bijak.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g23\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#ecfeff\"/><stop offset=\"100%\" stop-color=\"#cffafe\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g23)\"/><path d=\"M36 30 C36 30 20 52 20 66 A16 16 0 0 0 52 66 C52 52 36 30 36 30 Z\" fill=\"#0ea5e9\"/><ellipse cx=\"30\" cy=\"60\" rx=\"4\" ry=\"7\" fill=\"#bae6fd\" opacity=\".8\"/><path d=\"M84 36 C70 36 62 48 62 60 C62 72 72 80 84 80 C96 80 104 70 104 58 C104 46 96 36 84 36 Z\" fill=\"#16a34a\"/><rect x=\"81\" y=\"76\" width=\"6\" height=\"18\" fill=\"#78350f\"/><polygon points=\"60,72 74,88 60,104 46,88\" fill=\"#8b5cf6\"/><polygon points=\"60,72 74,88 60,88\" fill=\"#c4b5fd\" opacity=\".6\"/></svg>"}, {"id": 24, "hanzi": "方案", "pinyin": "fāng'àn", "pos": "Kata Benda", "arti": "Rencana / Solusi", "example": "工程师们正在讨论最新的设计方案。", "example_pinyin": "Gōngchéngshīmen zhèngzài tǎolùn zuìxīn de shèjì fāng'àn.", "example_id": "Para insinyur sedang mendiskusikan rencana desain terbaru.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g24\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#1d4ed8\"/><stop offset=\"100%\" stop-color=\"#1e3a8a\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g24)\"/><rect x=\"24\" y=\"22\" width=\"68\" height=\"78\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#e0f2fe\" stroke-width=\"2.5\"/><line x1=\"36\" y1=\"38\" x2=\"78\" y2=\"38\" stroke=\"#e0f2fe\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"36\" y=\"48\" width=\"24\" height=\"22\" fill=\"none\" stroke=\"#e0f2fe\" stroke-width=\"2\"/><line x1=\"66\" y1=\"54\" x2=\"80\" y2=\"54\" stroke=\"#e0f2fe\" stroke-width=\"2.5\"/><line x1=\"66\" y1=\"64\" x2=\"80\" y2=\"64\" stroke=\"#e0f2fe\" stroke-width=\"2.5\"/><path d=\"M36 82 L44 88 L56 76\" fill=\"none\" stroke=\"#fde047\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"86\" y=\"34\" width=\"10\" height=\"54\" rx=\"2\" fill=\"#facc15\" transform=\"rotate(24 91 61)\"/><polygon points=\"78,86 72,98 86,91\" fill=\"#fde68a\"/></svg>"}, {"id": 25, "hanzi": "秩序", "pinyin": "zhìxù", "pos": "Kata Benda", "arti": "Ketertiban", "example": "大家排队上车，现场秩序很好。", "example_pinyin": "Dàjiā páiduì shàngchē, xiànchǎng zhìxù hěn hǎo.", "example_id": "Semua orang mengantre naik kendaraan, ketertiban di lokasi sangat baik.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g25\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#f1f5f9\"/><stop offset=\"100%\" stop-color=\"#e2e8f0\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g25)\"/><rect x=\"20\" y=\"76\" width=\"80\" height=\"16\" rx=\"4\" fill=\"#2563eb\"/><rect x=\"28\" y=\"56\" width=\"64\" height=\"16\" rx=\"4\" fill=\"#0d9488\"/><rect x=\"36\" y=\"36\" width=\"48\" height=\"16\" rx=\"4\" fill=\"#f59e0b\"/><rect x=\"44\" y=\"18\" width=\"32\" height=\"14\" rx=\"4\" fill=\"#e11d48\"/><rect x=\"30\" y=\"82\" width=\"18\" height=\"4\" rx=\"2\" fill=\"#bfdbfe\"/><rect x=\"38\" y=\"62\" width=\"16\" height=\"4\" rx=\"2\" fill=\"#99f6e4\"/><rect x=\"46\" y=\"42\" width=\"14\" height=\"4\" rx=\"2\" fill=\"#fef3c7\"/></svg>"}, {"id": 26, "hanzi": "珍惜", "pinyin": "zhēnxī", "pos": "Kata Kerja", "arti": "Menghargai", "example": "我们应该珍惜眼前拥有的每一天。", "example_pinyin": "Wǒmen yīnggāi zhēnxī yǎnqián yōngyǒu de měi yì tiān.", "example_id": "Kita sebaiknya menghargai setiap hari yang kita miliki saat ini.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g26\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#312e81\"/><stop offset=\"100%\" stop-color=\"#0f172a\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g26)\"/><polygon points=\"60,24 78,44 60,72 42,44\" fill=\"#38bdf8\"/><polygon points=\"60,24 78,44 60,44\" fill=\"#bae6fd\"/><polygon points=\"60,24 42,44 60,44\" fill=\"#7dd3fc\"/><polygon points=\"60,72 78,44 60,44\" fill=\"#0284c7\"/><path d=\"M22 76 C32 76 42 86 60 86 C78 86 88 76 98 76 C94 94 78 100 60 100 C42 100 26 94 22 76 Z\" fill=\"#fbbf24\"/><circle cx=\"38\" cy=\"28\" r=\"3\" fill=\"#fef08a\"/><circle cx=\"84\" cy=\"26\" r=\"2.5\" fill=\"#fef08a\"/></svg>"}, {"id": 27, "hanzi": "温柔", "pinyin": "wēnróu", "pos": "Kata Sifat", "arti": "Lembut / Hangat", "example": "她说话的声音非常温柔动听。", "example_pinyin": "Tā shuōhuà de shēngyīn fēicháng wēnróu dòngtīng.", "example_id": "Suaranya saat berbicara terdengar sangat lembut dan merdu.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g27\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#fce7f3\"/><stop offset=\"100%\" stop-color=\"#e0e7ff\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g27)\"/><path d=\"M74 22 A20 20 0 1 0 92 48 A16 16 0 1 1 74 22 Z\" fill=\"#fbbf24\"/><circle cx=\"42\" cy=\"70\" r=\"18\" fill=\"#ffffff\"/><circle cx=\"62\" cy=\"60\" r=\"22\" fill=\"#ffffff\"/><circle cx=\"82\" cy=\"72\" r=\"16\" fill=\"#ffffff\"/><rect x=\"42\" y=\"70\" width=\"40\" height=\"18\" fill=\"#ffffff\"/><path d=\"M24 96 Q48 88 72 96 T104 94\" fill=\"none\" stroke=\"#f472b6\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"36\" cy=\"34\" r=\"3\" fill=\"#f472b6\" opacity=\".7\"/></svg>"}, {"id": 28, "hanzi": "适应", "pinyin": "shìyìng", "pos": "Kata Kerja", "arti": "Beradaptasi", "example": "他很快就能适应新的工作环境。", "example_pinyin": "Tā hěn kuài jiù néng shìyìng xīn de gōngzuò huánjìng.", "example_id": "Ia dapat dengan cepat beradaptasi dengan lingkungan kerja baru.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g28\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#d1fae5\"/><stop offset=\"100%\" stop-color=\"#a7f3d0\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g28)\"/><path d=\"M16 86 Q60 74 104 82\" stroke=\"#78350f\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M36 74 C36 48 64 40 82 54 C90 60 88 74 74 74 Z\" fill=\"#10b981\"/><path d=\"M52 47 C62 46 72 52 74 74 L58 74 Z\" fill=\"#06b6d4\"/><path d=\"M36 74 C24 72 18 58 26 52 C32 48 38 56 32 62\" fill=\"none\" stroke=\"#059669\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"77\" cy=\"59\" r=\"5\" fill=\"#ffffff\"/><circle cx=\"78\" cy=\"59\" r=\"2.5\" fill=\"#0f172a\"/><circle cx=\"96\" cy=\"30\" r=\"8\" fill=\"#f59e0b\" opacity=\".8\"/></svg>"}, {"id": 29, "hanzi": "改善", "pinyin": "gǎishàn", "pos": "Kata Kerja", "arti": "Memperbaiki", "example": "通过不断调整，我们的流程得到了明显改善。", "example_pinyin": "Tōngguò búduàn tiáozhěng, wǒmen de liúchéng dédào le míngxiǎn gǎishàn.", "example_id": "Melalui penyesuaian terus-menerus, proses kami membaik secara nyata.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g29\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#f0fdf4\"/><stop offset=\"100%\" stop-color=\"#bbf7d0\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g29)\"/><rect x=\"24\" y=\"74\" width=\"16\" height=\"22\" rx=\"4\" fill=\"#94a3b8\"/><rect x=\"48\" y=\"58\" width=\"16\" height=\"38\" rx=\"4\" fill=\"#38bdf8\"/><rect x=\"72\" y=\"38\" width=\"16\" height=\"58\" rx=\"4\" fill=\"#22c55e\"/><path d=\"M80 20 L86 30 L74 30 Z\" fill=\"#15803d\"/><circle cx=\"94\" cy=\"28\" r=\"5\" fill=\"#facc15\"/><path d=\"M22 50 L36 36 L44 44 L30 58 Z\" fill=\"#475569\"/><circle cx=\"42\" cy=\"36\" r=\"8\" fill=\"#475569\"/><circle cx=\"44\" cy=\"34\" r=\"3\" fill=\"#bbf7d0\"/></svg>"}, {"id": 30, "hanzi": "专注", "pinyin": "zhuānzhù", "pos": "Kata Sifat", "arti": "Fokus", "example": "他在做实验的时候非常专注。", "example_pinyin": "Tā zài zuò shíyàn de shíhou fēicháng zhuānzhù.", "example_id": "Saat melakukan eksperimen, ia sangat fokus.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g30\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#0f172a\"/><stop offset=\"100%\" stop-color=\"#334155\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g30)\"/><circle cx=\"60\" cy=\"60\" r=\"34\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"3\" opacity=\".5\"/><circle cx=\"60\" cy=\"60\" r=\"22\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"4\"/><circle cx=\"60\" cy=\"60\" r=\"8\" fill=\"#facc15\"/><line x1=\"60\" y1=\"16\" x2=\"60\" y2=\"34\" stroke=\"#f8fafc\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"60\" y1=\"86\" x2=\"60\" y2=\"104\" stroke=\"#f8fafc\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"60\" x2=\"34\" y2=\"60\" stroke=\"#f8fafc\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"86\" y1=\"60\" x2=\"104\" y2=\"60\" stroke=\"#f8fafc\" stroke-width=\"3.5\" stroke-linecap=\"round\"/></svg>"}, {"id": 31, "hanzi": "观察", "pinyin": "guānchá", "pos": "Kata Kerja", "arti": "Mengamati", "example": "科学家仔细观察了材料表面的变化。", "example_pinyin": "Kēxuéjiā zǐxì guānchá le cáiliào biǎomiàn de biànhuà.", "example_id": "Ilmuwan mengamati dengan saksama perubahan pada permukaan material.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g31\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#020617\"/><stop offset=\"100%\" stop-color=\"#1e3a8a\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g31)\"/><circle cx=\"88\" cy=\"28\" r=\"4\" fill=\"#fef08a\"/><circle cx=\"32\" cy=\"30\" r=\"2.5\" fill=\"#f8fafc\"/><circle cx=\"62\" cy=\"22\" r=\"2\" fill=\"#f8fafc\"/><line x1=\"58\" y1=\"64\" x2=\"42\" y2=\"102\" stroke=\"#94a3b8\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"58\" y1=\"64\" x2=\"74\" y2=\"102\" stroke=\"#94a3b8\" stroke-width=\"4\" stroke-linecap=\"round\"/><g transform=\"rotate(-32 58 60)\"><rect x=\"24\" y=\"48\" width=\"66\" height=\"18\" rx=\"4\" fill=\"#e2e8f0\"/><rect x=\"86\" y=\"45\" width=\"8\" height=\"24\" rx=\"2\" fill=\"#38bdf8\"/><rect x=\"22\" y=\"51\" width=\"10\" height=\"12\" rx=\"2\" fill=\"#475569\"/></g><circle cx=\"58\" cy=\"64\" r=\"5\" fill=\"#0ea5e9\"/></svg>"}, {"id": 32, "hanzi": "创造", "pinyin": "chuàngzào", "pos": "Kata Kerja", "arti": "Menciptakan", "example": "想象力能帮助我们创造新的价值。", "example_pinyin": "Xiǎngxiànglì néng bāngzhù wǒmen chuàngzào xīn de jiàzhí.", "example_id": "Daya imajinasi dapat membantu kita menciptakan nilai baru.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g32\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#fff7ed\"/><stop offset=\"100%\" stop-color=\"#ffedd5\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g32)\"/><path d=\"M22 92 Q50 56 84 42\" stroke=\"#7c3aed\" stroke-width=\"9\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M84 42 Q98 36 102 22 Q86 24 80 34 Z\" fill=\"#f43f5e\"/><polygon points=\"34,30 38,40 48,40 40,46 43,56 34,50 25,56 28,46 20,40 30,40\" fill=\"#f59e0b\"/><circle cx=\"64\" cy=\"28\" r=\"8\" fill=\"#06b6d4\"/><rect x=\"66\" y=\"72\" width=\"22\" height=\"22\" rx=\"5\" fill=\"#22c55e\" transform=\"rotate(14 77 83)\"/></svg>"}, {"id": 33, "hanzi": "稳定", "pinyin": "wěndìng", "pos": "Kata Sifat", "arti": "Stabil", "example": "系统运行得非常稳定，没有出现故障。", "example_pinyin": "Xìtǒng yùnxíng de fēicháng wěndìng, méiyǒu chūxiàn gùzhàng.", "example_id": "Sistem berjalan sangat stabil tanpa mengalami gangguan.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g33\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#ecfeff\"/><stop offset=\"100%\" stop-color=\"#e0f2fe\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g33)\"/><rect x=\"16\" y=\"48\" width=\"88\" height=\"26\" rx=\"13\" fill=\"#0f766e\"/><rect x=\"22\" y=\"53\" width=\"76\" height=\"16\" rx=\"8\" fill=\"#99f6e4\"/><circle cx=\"60\" cy=\"61\" r=\"7\" fill=\"#ffffff\" stroke=\"#0d9488\" stroke-width=\"2\"/><line x1=\"48\" y1=\"48\" x2=\"48\" y2=\"74\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><line x1=\"72\" y1=\"48\" x2=\"72\" y2=\"74\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><path d=\"M22 92 H98\" stroke=\"#0284c7\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M40 28 H80\" stroke=\"#10b981\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>"}, {"id": 34, "hanzi": "贡献", "pinyin": "gòngxiàn", "pos": "Kata Benda", "arti": "Kontribusi", "example": "他为这个项目做出了巨大的贡献。", "example_pinyin": "Tā wèi zhège xiàngmù zuòchū le jùdà de gòngxiàn.", "example_id": "Ia telah memberikan kontribusi besar bagi proyek ini.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g34\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#fef2f2\"/><stop offset=\"100%\" stop-color=\"#fee2e2\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g34)\"/><rect x=\"55\" y=\"60\" width=\"10\" height=\"36\" rx=\"3\" fill=\"#78350f\"/><circle cx=\"60\" cy=\"48\" r=\"22\" fill=\"#22c55e\"/><circle cx=\"42\" cy=\"54\" r=\"14\" fill=\"#16a34a\"/><circle cx=\"78\" cy=\"54\" r=\"14\" fill=\"#15803d\"/><polygon points=\"60,24 64,34 74,34 66,40 69,50 60,44 51,50 54,40 46,34 56,34\" fill=\"#facc15\"/><path d=\"M26 94 Q60 108 94 94\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"5\" stroke-linecap=\"round\"/></svg>"}, {"id": 35, "hanzi": "成就", "pinyin": "chéngjiù", "pos": "Kata Benda", "arti": "Pencapaian", "example": "看到自己的成就，他感到十分自豪。", "example_pinyin": "Kàndào zìjǐ de chéngjiù, tā gǎndào shífēn zìháo.", "example_id": "Melihat pencapaiannya sendiri, ia merasa sangat bangga.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g35\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#1e1b4b\"/><stop offset=\"100%\" stop-color=\"#3730a3\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g35)\"/><polygon points=\"38,20 54,20 60,48 48,48\" fill=\"#ef4444\"/><polygon points=\"82,20 66,20 60,48 72,48\" fill=\"#dc2626\"/><circle cx=\"60\" cy=\"68\" r=\"28\" fill=\"#facc15\" stroke=\"#fef08a\" stroke-width=\"4\"/><circle cx=\"60\" cy=\"68\" r=\"20\" fill=\"#eab308\"/><polygon points=\"60,52 64,62 75,62 66,68 70,79 60,73 50,79 54,68 45,62 56,62\" fill=\"#ffffff\"/></svg>"}, {"id": 36, "hanzi": "耐心", "pinyin": "nàixīn", "pos": "Kata Sifat", "arti": "Kesabaran / Sabar", "example": "学习语言需要长期的坚持和耐心。", "example_pinyin": "Xuéxí yǔyán xūyào chángqī de jiānchí hé nàixīn.", "example_id": "Belajar bahasa membutuhkan konsistensi jangka panjang dan kesabaran.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g36\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#fef3c7\"/><stop offset=\"100%\" stop-color=\"#fde68a\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g36)\"/><rect x=\"30\" y=\"20\" width=\"60\" height=\"8\" rx=\"4\" fill=\"#92400e\"/><rect x=\"30\" y=\"92\" width=\"60\" height=\"8\" rx=\"4\" fill=\"#92400e\"/><path d=\"M38 28 H82 C82 50 64 56 60 60 C64 64 82 70 82 92 H38 C38 70 56 64 60 60 C56 56 38 50 38 28 Z\" fill=\"#fef9c3\" stroke=\"#b45309\" stroke-width=\"3\"/><path d=\"M46 42 H74 C70 52 62 54 60 56 C58 54 50 52 46 42 Z\" fill=\"#f59e0b\"/><path d=\"M42 90 C44 78 55 76 60 72 C65 76 76 78 78 90 Z\" fill=\"#d97706\"/><line x1=\"60\" y1=\"60\" x2=\"60\" y2=\"73\" stroke=\"#f59e0b\" stroke-width=\"2.5\" stroke-dasharray=\"2 3\"/></svg>"}, {"id": 37, "hanzi": "冷静", "pinyin": "lěngjìng", "pos": "Kata Sifat", "arti": "Tenang", "example": "越是遇到紧急情况，越要保持冷静。", "example_pinyin": "Yuè shì yùdào jǐnjí qíngkuàng, yuè yào bǎochí lěngjìng.", "example_id": "Semakin menghadapi situasi darurat, semakin harus tetap tenang.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g37\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#0284c7\"/><stop offset=\"100%\" stop-color=\"#0c4a6e\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g37)\"/><ellipse cx=\"60\" cy=\"84\" rx=\"44\" ry=\"12\" fill=\"none\" stroke=\"#bae6fd\" stroke-width=\"2\" opacity=\".5\"/><ellipse cx=\"60\" cy=\"84\" rx=\"28\" ry=\"8\" fill=\"none\" stroke=\"#e0f2fe\" stroke-width=\"2\" opacity=\".75\"/><path d=\"M28 76 Q60 92 92 76 Z\" fill=\"#10b981\"/><path d=\"M60 40 C50 52 50 66 60 72 C70 66 70 52 60 40 Z\" fill=\"#fbcfe8\"/><path d=\"M60 72 C46 70 36 58 40 48 C48 52 54 60 60 72 Z\" fill=\"#f9a8d4\"/><path d=\"M60 72 C74 70 84 58 80 48 C72 52 66 60 60 72 Z\" fill=\"#f9a8d4\"/></svg>"}, {"id": 38, "hanzi": "保持", "pinyin": "bǎochí", "pos": "Kata Kerja", "arti": "Mempertahankan", "example": "每天运动有助于保持良好的精力。", "example_pinyin": "Měitiān yùndòng yǒuzhù yú bǎochí liánghǎo de jīnglì.", "example_id": "Berolahraga setiap hari membantu mempertahankan stamina yang baik.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g38\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#1e293b\"/><stop offset=\"100%\" stop-color=\"#0f172a\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g38)\"/><rect x=\"34\" y=\"34\" width=\"52\" height=\"58\" rx=\"18\" fill=\"#fef3c7\" opacity=\".18\" stroke=\"#fbbf24\" stroke-width=\"3\"/><rect x=\"44\" y=\"24\" width=\"32\" height=\"10\" rx=\"4\" fill=\"#d97706\"/><rect x=\"40\" y=\"90\" width=\"40\" height=\"10\" rx=\"4\" fill=\"#b45309\"/><path d=\"M60 42 C46 58 48 76 60 82 C72 76 74 58 60 42 Z\" fill=\"#f97316\"/><path d=\"M60 54 C53 64 54 74 60 78 C66 74 67 64 60 54 Z\" fill=\"#fef08a\"/></svg>"}, {"id": 39, "hanzi": "原则", "pinyin": "yuánzé", "pos": "Kata Benda", "arti": "Prinsip", "example": "安全第一是我们必须遵守的原则。", "example_pinyin": "Ānquán dì-yī shì wǒmen bìxū zūnshǒu de yuánzé.", "example_id": "Keselamatan yang utama adalah prinsip yang wajib kita patuhi.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g39\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#f1f5f9\"/><stop offset=\"100%\" stop-color=\"#cbd5e1\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g39)\"/><circle cx=\"60\" cy=\"60\" r=\"38\" fill=\"#0f172a\"/><circle cx=\"60\" cy=\"60\" r=\"31\" fill=\"#f8fafc\"/><polygon points=\"60,31 68,60 60,66 52,60\" fill=\"#dc2626\"/><polygon points=\"60,89 68,60 60,54 52,60\" fill=\"#334155\"/><circle cx=\"60\" cy=\"60\" r=\"5\" fill=\"#fbbf24\"/><text x=\"60\" y=\"25\" font-size=\"9\" text-anchor=\"middle\" fill=\"#0f172a\" font-family=\"sans-serif\" font-weight=\"bold\">N</text></svg>"}, {"id": 40, "hanzi": "乐观", "pinyin": "lèguān", "pos": "Kata Sifat", "arti": "Optimistis", "example": "无论遇到什么困难，他总是保持乐观。", "example_pinyin": "Wúlùn yùdào shénme kùnnan, tā zǒngshì bǎochí lèguān.", "example_id": "Apa pun kesulitan yang dihadapi, ia selalu tetap optimistis.", "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g40\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#38bdf8\"/><stop offset=\"100%\" stop-color=\"#e0f2fe\"/></linearGradient></defs><rect width=\"120\" height=\"120\" rx=\"22\" fill=\"url(#g40)\"/><path d=\"M18 82 A42 42 0 0 1 102 82\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"6\"/><path d=\"M25 82 A35 35 0 0 1 95 82\" fill=\"none\" stroke=\"#facc15\" stroke-width=\"6\"/><path d=\"M32 82 A28 28 0 0 1 88 82\" fill=\"none\" stroke=\"#22c55e\" stroke-width=\"6\"/><circle cx=\"60\" cy=\"70\" r=\"14\" fill=\"#fde047\"/><circle cx=\"32\" cy=\"84\" r=\"14\" fill=\"#ffffff\"/><circle cx=\"48\" cy=\"82\" r=\"12\" fill=\"#ffffff\"/><circle cx=\"88\" cy=\"84\" r=\"14\" fill=\"#ffffff\"/><circle cx=\"72\" cy=\"82\" r=\"12\" fill=\"#ffffff\"/></svg>"}];
+
+    const STORAGE_KEY_SETTINGS = "hsk5_glass_settings_v1";
+    const STORAGE_KEY_CUSTOM_WORDS = "hsk5_glass_custom_words_v1";
+    const STORAGE_KEY_MASTERED = "hsk5_glass_mastered_v1";
+    const STORAGE_KEY_WALLPAPER = "hsk5_glass_custom_wp_v1";
+
+    const DEFAULT_SETTINGS = {
+      theme: "dark",
+      wp: "aurora",
+      blur: 18,
+      opacity: 20,
+      radius: 28,
+      use24h: true,
+      showSec: true,
+      plainMode: false,
+      rotate: "manual",
+      filterUnmastered: false,
+      currentId: 1
+    };
+
+    const THEMES = {
+      dark: {
+        rgb: "255, 255, 255",
+        border: "rgba(255, 255, 255, 0.32)",
+        textMain: "#f8fafc",
+        textSoft: "rgba(248, 250, 252, 0.78)",
+        textMuted: "rgba(248, 250, 252, 0.56)",
+        accent: "#7dd3fc",
+        accentRgb: "125, 211, 252",
+        pillBg: "rgba(255, 255, 255, 0.14)",
+        pillBorder: "rgba(255, 255, 255, 0.24)",
+        metaColor: "#0f172a"
+      },
+      light: {
+        rgb: "255, 255, 255",
+        border: "rgba(255, 255, 255, 0.78)",
+        textMain: "#0f172a",
+        textSoft: "rgba(15, 23, 42, 0.76)",
+        textMuted: "rgba(15, 23, 42, 0.52)",
+        accent: "#0369a1",
+        accentRgb: "3, 105, 161",
+        pillBg: "rgba(15, 23, 42, 0.08)",
+        pillBorder: "rgba(15, 23, 42, 0.16)",
+        metaColor: "#e0f2fe"
+      },
+      emerald: {
+        rgb: "16, 185, 129",
+        border: "rgba(167, 243, 208, 0.42)",
+        textMain: "#ecfdf5",
+        textSoft: "rgba(236, 253, 245, 0.8)",
+        textMuted: "rgba(236, 253, 245, 0.58)",
+        accent: "#6ee7b7",
+        accentRgb: "110, 231, 183",
+        pillBg: "rgba(255, 255, 255, 0.14)",
+        pillBorder: "rgba(167, 243, 208, 0.30)",
+        metaColor: "#022c22"
+      },
+      ocean: {
+        rgb: "14, 165, 233",
+        border: "rgba(186, 230, 253, 0.42)",
+        textMain: "#f0f9ff",
+        textSoft: "rgba(240, 249, 255, 0.8)",
+        textMuted: "rgba(240, 249, 255, 0.58)",
+        accent: "#bae6fd",
+        accentRgb: "186, 230, 253",
+        pillBg: "rgba(255, 255, 255, 0.14)",
+        pillBorder: "rgba(186, 230, 253, 0.30)",
+        metaColor: "#082f49"
+      },
+      sunset: {
+        rgb: "249, 115, 22",
+        border: "rgba(254, 215, 170, 0.44)",
+        textMain: "#fff7ed",
+        textSoft: "rgba(255, 247, 237, 0.82)",
+        textMuted: "rgba(255, 247, 237, 0.6)",
+        accent: "#fde68a",
+        accentRgb: "253, 230, 138",
+        pillBg: "rgba(255, 255, 255, 0.15)",
+        pillBorder: "rgba(254, 215, 170, 0.32)",
+        metaColor: "#431407"
+      }
+    };
+
+    const HARI_ID = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+    const BULAN_ID = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+
+    let settings = loadJSON(STORAGE_KEY_SETTINGS, { ...DEFAULT_SETTINGS });
+    settings = { ...DEFAULT_SETTINGS, ...settings };
+
+    // Support URL param ?mode=widget for Android Web Widget
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get("mode") === "widget") {
+      settings.plainMode = true;
+    }
+    if (urlParams.get("word")) {
+      const initWordId = Number(urlParams.get("word"));
+      if (Number.isFinite(initWordId) && initWordId > 0) {
+        settings.currentId = initWordId;
+      }
+    }
+
+    let customWords = loadJSON(STORAGE_KEY_CUSTOM_WORDS, []);
+    let masteredIds = loadJSON(STORAGE_KEY_MASTERED, []);
+    let customWpData = "";
+    try { customWpData = localStorage.getItem(STORAGE_KEY_WALLPAPER) || ""; } catch (e) {}
+
+    let pendingWordImgData = "";
+    let rotateTimer = null;
+    let rotateElapsed = 0;
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveJSON(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function getAllWords() {
+      return [...BASE_VOCAB, ...customWords];
+    }
+
+    function getActivePool() {
+      const all = getAllWords();
+      if (!settings.filterUnmastered) return all;
+      const filtered = all.filter(w => !masteredIds.includes(w.id));
+      return filtered.length > 0 ? filtered : all;
+    }
+
+    function getCurrentWord() {
+      const pool = getActivePool();
+      if (settings.rotate === "daily") {
+        const now = new Date();
+        const dayIndex = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+        return pool[dayIndex % pool.length];
+      }
+      const found = pool.find(w => w.id === settings.currentId);
+      if (found) return found;
+      settings.currentId = pool[0].id;
+      return pool[0];
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+      }[s]));
+    }
+
+    function makeBadgeSvg(hanzi) {
+      const ch = escapeHtml((hanzi || "汉").slice(0, 2));
+      return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bgb" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#6366f1"/></linearGradient></defs><rect width="120" height="120" rx="22" fill="url(#bgb)"/><text x="60" y="72" font-size="${ch.length > 1 ? 38 : 54}" text-anchor="middle" fill="#ffffff" font-family="Noto Sans SC, sans-serif" font-weight="800">${ch}</text></svg>`;
+    }
+
+    function renderArtHTML(word) {
+      if (word.imgUrl) {
+        return `<img src="${escapeHtml(word.imgUrl)}" alt="${escapeHtml(word.arti)}" loading="lazy" />`;
+      }
+      if (word.svg) {
+        return word.svg;
+      }
+      return makeBadgeSvg(word.hanzi);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    /* Clock Update */
+    function updateClock() {
+      const now = new Date();
+      let h = now.getHours();
+      const m = now.getMinutes();
+      const s = now.getSeconds();
+      const ampmEl = document.getElementById("clockAmPm");
+
+      if (settings.use24h) {
+        ampmEl.style.display = "none";
+      } else {
+        ampmEl.style.display = "inline-block";
+        ampmEl.textContent = h >= 12 ? "PM" : "AM";
+        h = h % 12 || 12;
+      }
+
+      document.getElementById("clockTime").textContent =
+        String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0");
+
+      const secEl = document.getElementById("clockSec");
+      if (settings.showSec) {
+        secEl.style.display = "inline";
+        secEl.textContent = String(s).padStart(2, "0");
+      } else {
+        secEl.style.display = "none";
+      }
+
+      document.getElementById("clockDate").textContent =
+        `${HARI_ID[now.getDay()]}, ${now.getDate()} ${BULAN_ID[now.getMonth()]} ${now.getFullYear()}`;
+    }
+
+    /* Apply Visual Theme & Preferences */
+    function applySettings() {
+      const root = document.documentElement;
+      const t = THEMES[settings.theme] || THEMES.dark;
+      const alpha = (settings.opacity / 100).toFixed(2);
+
+      root.style.setProperty("--glass-blur", settings.blur + "px");
+      root.style.setProperty("--glass-opacity", alpha);
+      root.style.setProperty("--glass-radius", settings.radius + "px");
+      root.style.setProperty("--glass-bg", `rgba(${t.rgb}, ${alpha})`);
+      root.style.setProperty("--glass-border", t.border);
+      root.style.setProperty("--text-main", t.textMain);
+      root.style.setProperty("--text-soft", t.textSoft);
+      root.style.setProperty("--text-muted", t.textMuted);
+      root.style.setProperty("--accent", t.accent);
+      root.style.setProperty("--accent-soft", `rgba(${t.accentRgb}, 0.22)`);
+      root.style.setProperty("--progress-color", t.accent);
+      root.style.setProperty("--pill-bg", t.pillBg);
+      root.style.setProperty("--pill-border", t.pillBorder);
+
+      document.getElementById("metaThemeColor").setAttribute("content", t.metaColor);
+
+      // Wallpaper class
+      document.body.className = "";
+      document.body.style.backgroundImage = "";
+      if (settings.wp === "custom" && customWpData) {
+        document.body.classList.add("wp-custom");
+        document.body.style.backgroundImage = `url("${customWpData}")`;
+      } else {
+        const validWp = ["aurora", "zamrud", "senja", "es", "amoled", "transparent"];
+        const chosen = validWp.includes(settings.wp) ? settings.wp : "aurora";
+        document.body.classList.add("wp-" + chosen);
+      }
+
+      document.body.classList.toggle("plain-mode", !!settings.plainMode);
+
+      // Sync UI controls in Settings modal
+      document.querySelectorAll("#themeChips .chip-opt").forEach(btn => {
+        btn.classList.toggle("selected", btn.dataset.theme === settings.theme);
+      });
+      document.querySelectorAll("#wpChips .chip-opt").forEach(btn => {
+        btn.classList.toggle("selected", btn.dataset.wp === settings.wp);
+      });
+      document.querySelectorAll("#rotateChips .chip-opt").forEach(btn => {
+        btn.classList.toggle("selected", btn.dataset.rot === settings.rotate);
+      });
+
+      document.getElementById("rangeBlur").value = settings.blur;
+      document.getElementById("lblBlur").textContent = settings.blur + "px";
+      document.getElementById("rangeOpacity").value = settings.opacity;
+      document.getElementById("lblOpacity").textContent = settings.opacity + "%";
+      document.getElementById("rangeRadius").value = settings.radius;
+      document.getElementById("lblRadius").textContent = settings.radius + "px";
+      document.getElementById("chk24h").checked = !!settings.use24h;
+      document.getElementById("chkSec").checked = !!settings.showSec;
+      document.getElementById("chkPlain").checked = !!settings.plainMode;
+
+      const filterBtn = document.getElementById("btnFilterUnmastered");
+      filterBtn.classList.toggle("active", !!settings.filterUnmastered);
+
+      updateClock();
+      setupAutoRotate();
+    }
+
+    function renderWidget(animate = false) {
+      const pool = getActivePool();
+      const all = getAllWords();
+      const word = getCurrentWord();
+      const idxInPool = pool.findIndex(w => w.id === word.id);
+      const isMastered = masteredIds.includes(word.id);
+
+      const card = document.getElementById("vocabCard");
+      if (animate) {
+        card.classList.remove("fade-swap");
+        void card.offsetWidth;
+        card.classList.add("fade-swap");
+      }
+
+      document.getElementById("vocabArt").innerHTML = renderArtHTML(word);
+      document.getElementById("vocabPos").textContent = word.pos || "Kata";
+      document.getElementById("vocabHanzi").textContent = word.hanzi;
+      document.getElementById("vocabPinyin").textContent = word.pinyin;
+      document.getElementById("vocabArti").textContent = word.arti;
+      document.getElementById("wordCounter").textContent = `${idxInPool + 1} / ${pool.length}`;
+      document.getElementById("masteredBadge").style.display = isMastered ? "inline-flex" : "none";
+
+      document.getElementById("masteredCount").textContent = masteredIds.filter(id => all.some(w => w.id === id)).length;
+      document.getElementById("totalCount").textContent = all.length;
+
+      // Update detail modal if open
+      if (document.getElementById("detailModal").classList.contains("open")) {
+        populateDetailModal(word);
+      }
+
+      renderVocabList(document.getElementById("searchVocab").value || "");
+
+      if (window.AndroidWidget && typeof window.AndroidWidget.syncState === "function") {
+        try {
+          const liteCustom = (customWords || []).map(w => ({
+            id: w.id, hanzi: w.hanzi, pinyin: w.pinyin, pos: w.pos, arti: w.arti
+          }));
+          window.AndroidWidget.syncState(word.id, settings.rotate || "manual", JSON.stringify(liteCustom));
+        } catch (e) {}
+      }
+    }
+
+    window.__selectWordFromAndroid = function(wordId) {
+      const idNum = Number(wordId);
+      if (!Number.isFinite(idNum) || idNum <= 0) return;
+      settings.currentId = idNum;
+      saveJSON(STORAGE_KEY_SETTINGS, settings);
+      renderWidget(true);
+    };
+
+    function populateDetailModal(word) {
+      const isMastered = masteredIds.includes(word.id);
+      document.getElementById("detailArt").innerHTML = renderArtHTML(word);
+      document.getElementById("detailPos").textContent = word.pos || "Kata";
+      document.getElementById("detailHanzi").textContent = word.hanzi;
+      document.getElementById("detailPinyin").textContent = word.pinyin;
+      document.getElementById("detailArti").textContent = word.arti;
+      document.getElementById("detailExZh").textContent = word.example || word.hanzi;
+      document.getElementById("detailExPy").textContent = word.example_pinyin || word.pinyin;
+      document.getElementById("detailExId").textContent = word.example_id || `Arti: ${word.arti}`;
+
+      const btnM = document.getElementById("btnToggleMastered");
+      if (isMastered) {
+        btnM.textContent = "✓ Sudah Hafal (Ketuk untuk Batal)";
+        btnM.classList.add("success");
+      } else {
+        btnM.textContent = "✓ Tandai Sudah Hafal";
+        btnM.classList.remove("success");
+      }
+    }
+
+    function renderVocabList(query = "") {
+      const q = query.trim().toLowerCase();
+      const all = getAllWords();
+      const current = getCurrentWord();
+      document.getElementById("listCount").textContent = all.length;
+      const list = all.filter(w => {
+        if (!q) return true;
+        return w.hanzi.includes(q) || w.pinyin.toLowerCase().includes(q) || w.arti.toLowerCase().includes(q);
+      });
+
+      const container = document.getElementById("vocabList");
+      if (!list.length) {
+        container.innerHTML = `<div class="helper-note" style="text-align:center;padding:12px;">Kata tidak ditemukan.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(w => {
+        const isCurrent = w.id === current.id;
+        const isMastered = masteredIds.includes(w.id);
+        const isCustom = !!w.custom;
+        return `
+          <div class="vocab-item ${isCurrent ? "current" : ""}" data-id="${w.id}">
+            <div class="vi-thumb">${renderArtHTML(w)}</div>
+            <div class="vi-info">
+              <div class="vi-top">${escapeHtml(w.hanzi)} <span style="font-weight:600;color:#7dd3fc;font-size:0.78rem;">${escapeHtml(w.pinyin)}</span> ${isMastered ? '<span style="color:#4ade80;font-size:0.72rem;">✓</span>' : ''}</div>
+              <div class="vi-sub">${escapeHtml(w.arti)} · ${escapeHtml(w.pos || "Kata")}</div>
+            </div>
+            ${isCustom ? `<button class="vi-del" data-del="${w.id}" title="Hapus">🗑</button>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function stepWord(delta) {
+      if (settings.rotate === "daily") {
+        settings.rotate = "manual";
+        saveJSON(STORAGE_KEY_SETTINGS, settings);
+        applySettings();
+        showToast("Berpindah ke mode Manual");
+      }
+      const pool = getActivePool();
+      const cur = getCurrentWord();
+      let idx = pool.findIndex(w => w.id === cur.id);
+      idx = (idx + delta + pool.length) % pool.length;
+      settings.currentId = pool[idx].id;
+      rotateElapsed = 0;
+      saveJSON(STORAGE_KEY_SETTINGS, settings);
+      renderWidget(true);
+    }
+
+    function randomWord() {
+      const pool = getActivePool();
+      if (pool.length <= 1) return;
+      if (settings.rotate === "daily") {
+        settings.rotate = "manual";
+        applySettings();
+      }
+      const cur = getCurrentWord();
+      let pick = cur;
+      for (let i = 0; i < 6; i++) {
+        pick = pool[Math.floor(Math.random() * pool.length)];
+        if (pick.id !== cur.id) break;
+      }
+      settings.currentId = pick.id;
+      rotateElapsed = 0;
+      saveJSON(STORAGE_KEY_SETTINGS, settings);
+      renderWidget(true);
+    }
+
+    function setupAutoRotate() {
+      clearInterval(rotateTimer);
+      rotateTimer = null;
+      rotateElapsed = 0;
+      const track = document.getElementById("rotateTrack");
+      const bar = document.getElementById("rotateBar");
+      const sec = parseInt(settings.rotate, 10);
+
+      if (!isNaN(sec) && sec > 0) {
+        track.classList.add("active");
+        bar.style.width = "0%";
+        rotateTimer = setInterval(() => {
+          rotateElapsed += 0.25;
+          const pct = Math.min(100, (rotateElapsed / sec) * 100);
+          bar.style.width = pct + "%";
+          if (rotateElapsed >= sec) {
+            rotateElapsed = 0;
+            stepWord(1);
+          }
+        }, 250);
+      } else {
+        track.classList.remove("active");
+        bar.style.width = "0%";
+      }
+    }
+
+    /* Mandarin Speech Synthesis */
+    function speakMandarin(text) {
+      if (window.AndroidTTS && typeof window.AndroidTTS.speak === "function") {
+        window.AndroidTTS.speak(String(text || ""));
+        return;
+      }
+      if (!("speechSynthesis" in window)) {
+        showToast("Browser/WebView ini belum mendukung suara otomatis.");
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(text);
+        utt.lang = "zh-CN";
+        utt.rate = 0.85;
+        const voices = window.speechSynthesis.getVoices();
+        const zhVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("zh"));
+        if (zhVoice) utt.voice = zhVoice;
+        utt.onerror = () => showToast("Suara Mandarin belum aktif di perangkat ini.");
+        window.speechSynthesis.speak(utt);
+      } catch (e) {
+        showToast("Gagal memutar suara pelafalan.");
+      }
+    }
+
+    function toggleMastered(id) {
+      const idx = masteredIds.indexOf(id);
+      if (idx >= 0) {
+        masteredIds.splice(idx, 1);
+        showToast("Dihapus dari daftar hafal");
+      } else {
+        masteredIds.push(id);
+        showToast("Mantap! Ditandai sudah hafal ✓");
+      }
+      saveJSON(STORAGE_KEY_MASTERED, masteredIds);
+      renderWidget(false);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    /* Resize image file cleanly for localStorage */
+    function compressImage(file, maxDim, quality, callback) {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          let w = img.width, h = img.height;
+          if (w > h && w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; }
+          else if (h >= w && h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /* Bind Events */
+    document.getElementById("btnPrev").addEventListener("click", () => stepWord(-1));
+    document.getElementById("btnNext").addEventListener("click", () => stepWord(1));
+    document.getElementById("btnRandom").addEventListener("click", randomWord);
+    document.getElementById("btnSpeak").addEventListener("click", () => speakMandarin(getCurrentWord().hanzi));
+
+    document.getElementById("vocabCard").addEventListener("click", () => {
+      populateDetailModal(getCurrentWord());
+      openModal("detailModal");
+    });
+    document.getElementById("vocabCard").addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        populateDetailModal(getCurrentWord());
+        openModal("detailModal");
+      }
+    });
+
+    document.getElementById("btnSpeakWordModal").addEventListener("click", () => speakMandarin(getCurrentWord().hanzi));
+    document.getElementById("btnSpeakSentenceModal").addEventListener("click", () => {
+      const w = getCurrentWord();
+      speakMandarin(w.example || w.hanzi);
+    });
+    document.getElementById("btnToggleMastered").addEventListener("click", () => toggleMastered(getCurrentWord().id));
+
+    document.getElementById("btnFilterUnmastered").addEventListener("click", () => {
+      const all = getAllWords();
+      const unmastered = all.filter(w => !masteredIds.includes(w.id));
+      if (!settings.filterUnmastered && unmastered.length === 0) {
+        showToast("Semua kosakata sudah ditandai hafal!");
+        return;
+      }
+      settings.filterUnmastered = !settings.filterUnmastered;
+      saveJSON(STORAGE_KEY_SETTINGS, settings);
+      applySettings();
+      renderWidget(true);
+      showToast(settings.filterUnmastered ? "Menampilkan kata yang belum hafal" : "Menampilkan semua kosakata");
+    });
+
+    document.getElementById("btnOpenSettings").addEventListener("click", () => {
+      renderVocabList(document.getElementById("searchVocab").value || "");
+      openModal("settingsModal");
+    });
+    document.getElementById("btnCornerGear").addEventListener("click", () => {
+      renderVocabList(document.getElementById("searchVocab").value || "");
+      openModal("settingsModal");
+    });
+
+    document.querySelectorAll("[data-close]").forEach(btn => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.close));
+    });
+    document.querySelectorAll(".modal-backdrop").forEach(bd => {
+      bd.addEventListener("click", e => {
+        if (e.target === bd) bd.classList.remove("open");
+      });
+    });
+
+    document.getElementById("themeChips").addEventListener("click", e => {
+      const btn = e.target.closest(".chip-opt");
+      if (!btn) return;
+      settings.theme = btn.dataset.theme;
+      if (settings.theme === "light" && settings.opacity < 48) settings.opacity = 52;
+      saveJSON(STORAGE_KEY_SETTINGS, settings);
+      applySettings();
+    });
+
+    document.getElementById("wpChips").addEventListener("click", e => {
+      const btn = e.target.closest(".chip-opt");
+      if (!btn) return;
+      settings.wp = btn.dataset.wp;
+      if (settings.wp === "es") {
+        settings.theme = "light";
+        settings.opacity = Math.max(settings.opacity, 50);
+      }
+      saveJSON(STORAGE_KEY_SETTINGS, settings);
+      applySettings();
+    });
+
+    document.getElementById("rotateChips").addEventListener("click", e => {
+      const btn = e.target.closest(".chip-opt");
+      if (!btn) return;
+      settings.rotate = btn.dataset.rot;
+      saveJSON(STORAGE_KEY_SETTINGS, settings);
+      applySettings();
+      renderWidget(true);
+      if (settings.rotate === "daily") showToast("Menampilkan 1 kata tetap setiap hari");
+    });
+
+    document.getElementById("rangeBlur").addEventListener("input", e => {
+      settings.blur = parseInt(e.target.value, 10);
+      saveJSON(STORAGE_KEY_SETTINGS, settings);
+      applySettings();
+    });
+    document.getElementById("rangeOpacity").addEventListener("input", e => {
+      settings.opacity = parseInt(e.target.value, 10);
+      saveJSON(STORAGE_KEY_SETTINGS, settings);
+      applySettings();
+    });
+    document.getElementById("rangeRadius").addEventListener("input", e => {
+      settings.radius = parseInt(e.target.value, 10);
+      saveJSON(STORAGE_KEY_SETTINGS, settings);
+      applySettings();
+    });
+
+    document.getElementById("chk24h").addEventListener("change", e => {
+      settings.use24h = e.target.checked;
+      saveJSON(STORAGE_KEY_SETTINGS, settings);
+      updateClock();
+    });
+    document.getElementById("chkSec").addEventListener("change", e => {
+      settings.showSec = e.target.checked;
+      saveJSON(STORAGE_KEY_SETTINGS, settings);
+      updateClock();
+    });
+    document.getElementById("chkPlain").addEventListener("change", e => {
+      settings.plainMode = e.target.checked;
+      saveJSON(STORAGE_KEY_SETTINGS, settings);
+      applySettings();
+      if (settings.plainMode) showToast("Mode Widget Polos aktif (ikon ⚙ di pojok kanan atas)");
+    });
+
+    document.getElementById("btnUploadWallpaper").addEventListener("click", () => {
+      document.getElementById("wallpaperInput").click();
+    });
+    document.getElementById("wallpaperInput").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressImage(file, 1080, 0.72, dataUrl => {
+        try {
+          localStorage.setItem(STORAGE_KEY_WALLPAPER, dataUrl);
+          customWpData = dataUrl;
+          settings.wp = "custom";
+          saveJSON(STORAGE_KEY_SETTINGS, settings);
+          applySettings();
+          showToast("Foto wallpaper berhasil diterapkan");
+        } catch (err) {
+          showToast("Ukuran foto terlalu besar untuk memori browser.");
+        }
+      });
+    });
+    document.getElementById("btnClearWallpaper").addEventListener("click", () => {
+      try { localStorage.removeItem(STORAGE_KEY_WALLPAPER); } catch (e) {}
+      customWpData = "";
+      if (settings.wp === "custom") settings.wp = "aurora";
+      saveJSON(STORAGE_KEY_SETTINGS, settings);
+      applySettings();
+      showToast("Foto wallpaper dihapus");
+    });
+
+    document.getElementById("searchVocab").addEventListener("input", e => {
+      renderVocabList(e.target.value);
+    });
+
+    document.getElementById("vocabList").addEventListener("click", e => {
+      const delBtn = e.target.closest("[data-del]");
+      if (delBtn) {
+        e.stopPropagation();
+        const delId = Number(delBtn.dataset.del);
+        customWords = customWords.filter(w => w.id !== delId);
+        masteredIds = masteredIds.filter(id => id !== delId);
+        saveJSON(STORAGE_KEY_CUSTOM_WORDS, customWords);
+        saveJSON(STORAGE_KEY_MASTERED, masteredIds);
+        if (settings.currentId === delId) settings.currentId = 1;
+        saveJSON(STORAGE_KEY_SETTINGS, settings);
+        renderWidget(true);
+        showToast("Kosakata tambahan dihapus");
+        return;
+      }
+      const item = e.target.closest(".vocab-item");
+      if (!item) return;
+      settings.rotate = "manual";
+      settings.filterUnmastered = false;
+      settings.currentId = Number(item.dataset.id);
+      saveJSON(STORAGE_KEY_SETTINGS, settings);
+      applySettings();
+      renderWidget(true);
+      closeModal("settingsModal");
+    });
+
+    document.getElementById("btnOpenAddModal").addEventListener("click", () => {
+      pendingWordImgData = "";
+      document.getElementById("addWordForm").reset();
+      document.getElementById("wordImgStatus").textContent = "";
+      closeModal("settingsModal");
+      openModal("addModal");
+    });
+
+    document.getElementById("btnPickWordImg").addEventListener("click", () => {
+      document.getElementById("wordImgInput").click();
+    });
+    document.getElementById("wordImgInput").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressImage(file, 360, 0.78, dataUrl => {
+        pendingWordImgData = dataUrl;
+        document.getElementById("wordImgStatus").textContent = "✓ Foto siap disimpan (" + file.name + ")";
+      });
+    });
+
+    document.getElementById("addWordForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const hanzi = document.getElementById("inHanzi").value.trim();
+      const pinyin = document.getElementById("inPinyin").value.trim();
+      const arti = document.getElementById("inArti").value.trim();
+      if (!hanzi || !pinyin || !arti) return;
+
+      const newWord = {
+        id: Date.now(),
+        hanzi,
+        pinyin,
+        arti,
+        pos: document.getElementById("inPos").value,
+        example: document.getElementById("inExZh").value.trim(),
+        example_pinyin: document.getElementById("inExPy").value.trim(),
+        example_id: document.getElementById("inExId").value.trim(),
+        imgUrl: pendingWordImgData || document.getElementById("inImgUrl").value.trim() || "",
+        custom: true
+      };
+
+      customWords.push(newWord);
+      if (!saveJSON(STORAGE_KEY_CUSTOM_WORDS, customWords)) {
+        customWords.pop();
+        showToast("Memori penuh, coba tanpa foto berukuran besar.");
+        return;
+      }
+      settings.currentId = newWord.id;
+      settings.rotate = "manual";
+      saveJSON(STORAGE_KEY_SETTINGS, settings);
+      closeModal("addModal");
+      applySettings();
+      renderWidget(true);
+      showToast("Kosakata baru ditambahkan!");
+    });
+
+    document.getElementById("btnResetAll").addEventListener("click", () => {
+      if (!confirm("Reset semua tampilan widget ke pengaturan awal?")) return;
+      settings = { ...DEFAULT_SETTINGS };
+      customWpData = "";
+      try { localStorage.removeItem(STORAGE_KEY_WALLPAPER); } catch (e) {}
+      saveJSON(STORAGE_KEY_SETTINGS, settings);
+      applySettings();
+      renderWidget(true);
+      closeModal("settingsModal");
+      showToast("Pengaturan widget dikembalikan ke awal");
+    });
+
+    const btnPinWidget = document.getElementById("btnPinWidget");
+    if (btnPinWidget) {
+      btnPinWidget.addEventListener("click", () => {
+        if (window.AndroidWidget && typeof window.AndroidWidget.pinWidget === "function") {
+          window.AndroidWidget.pinWidget();
+        } else {
+          showToast("Tekan lama layar utama → Widget → pilih Glass HSK 5");
+        }
+      });
+    }
+
+    /* Init */
+    applySettings();
+    renderWidget(false);
+    setInterval(updateClock, 1000);
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.getVoices();
+    }
+  </script>
+</body>
+</html>
