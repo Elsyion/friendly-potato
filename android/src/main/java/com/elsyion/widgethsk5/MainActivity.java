@@ -194,8 +194,14 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
 
     public final class WidgetBridge {
         @JavascriptInterface
+        public void syncState(long currentId, String rotateMode, String customWordsJson, String settingsJson) {
+            VocabStore.syncFromWeb(MainActivity.this, currentId, rotateMode, customWordsJson, settingsJson);
+            HskWidgetProvider.updateAllWidgets(MainActivity.this);
+        }
+
+        @JavascriptInterface
         public void syncState(long currentId, String rotateMode, String customWordsJson) {
-            VocabStore.syncFromWeb(MainActivity.this, currentId, rotateMode, customWordsJson);
+            VocabStore.syncFromWeb(MainActivity.this, currentId, rotateMode, customWordsJson, null);
             HskWidgetProvider.updateAllWidgets(MainActivity.this);
         }
 

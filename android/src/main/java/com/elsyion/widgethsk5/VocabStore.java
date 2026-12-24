@@ -24,6 +24,11 @@ public final class VocabStore {
     private static final String KEY_CUSTOM_WORDS = "custom_words_json";
     private static final String KEY_ROTATE_MODE = "rotate_mode";
     private static final String KEY_LAST_DAY = "last_day_key";
+    private static final String KEY_THEME = "glass_theme";
+    private static final String KEY_OPACITY = "glass_opacity";
+    private static final String KEY_RADIUS = "glass_radius";
+    private static final String KEY_WALLPAPER = "glass_wallpaper";
+    private static final String KEY_USE_24H = "clock_use_24h";
 
     private VocabStore() {}
 
@@ -45,8 +50,35 @@ public final class VocabStore {
         }
     }
 
+    public static final class StyleConfig {
+        public final String theme;
+        public final int opacityPct;
+        public final int radiusDp;
+        public final String wallpaper;
+        public final boolean use24h;
+
+        public StyleConfig(String theme, int opacityPct, int radiusDp, String wallpaper, boolean use24h) {
+            this.theme = theme;
+            this.opacityPct = opacityPct;
+            this.radiusDp = radiusDp;
+            this.wallpaper = wallpaper;
+            this.use24h = use24h;
+        }
+    }
+
     public static SharedPreferences prefs(Context ctx) {
         return ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+    }
+
+    public static StyleConfig getStyleConfig(Context ctx) {
+        SharedPreferences p = prefs(ctx);
+        return new StyleConfig(
+            p.getString(KEY_THEME, "dark"),
+            p.getInt(KEY_OPACITY, 20),
+            p.getInt(KEY_RADIUS, 28),
+            p.getString(KEY_WALLPAPER, "aurora"),
+            p.getBoolean(KEY_USE_24H, true)
+        );
     }
 
     public static List<Word> loadAll(Context ctx) {
@@ -162,11 +194,22 @@ public final class VocabStore {
             .apply();
     }
 
-    public static void syncFromWeb(Context ctx, long currentId, String rotateMode, String customWordsJson) {
+    public static void syncFromWeb(Context ctx, long currentId, String rotateMode,
+                                   String customWordsJson, String settingsJson) {
         SharedPreferences.Editor ed = prefs(ctx).edit();
         if (currentId > 0) ed.putLong(KEY_CURRENT_ID, currentId);
         if (rotateMode != null && !rotateMode.isEmpty()) ed.putString(KEY_ROTATE_MODE, rotateMode);
         if (customWordsJson != null) ed.putString(KEY_CUSTOM_WORDS, customWordsJson);
+        if (settingsJson != null && !settingsJson.isEmpty()) {
+            try {
+                JSONObject s = new JSONObject(settingsJson);
+                if (s.has("theme")) ed.putString(KEY_THEME, s.optString("theme", "dark"));
+                if (s.has("opacity")) ed.putInt(KEY_OPACITY, s.optInt("opacity", 20));
+                if (s.has("radius")) ed.putInt(KEY_RADIUS, s.optInt("radius", 28));
+                if (s.has("wallpaper")) ed.putString(KEY_WALLPAPER, s.optString("wallpaper", "aurora"));
+                if (s.has("use24h")) ed.putBoolean(KEY_USE_24H, s.optBoolean("use24h", true));
+            } catch (Exception ignored) {}
+        }
         ed.apply();
     }
 

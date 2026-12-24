@@ -1322,6 +1322,29 @@
     }
 
     /* Apply Visual Theme & Preferences */
+    function syncNativeWidget(wordId) {
+      if (!(window.AndroidWidget && typeof window.AndroidWidget.syncState === "function")) return;
+      try {
+        const wId = wordId || settings.currentId || 1;
+        const liteCustom = (customWords || []).map(w => ({
+          id: w.id, hanzi: w.hanzi, pinyin: w.pinyin, pos: w.pos, arti: w.arti
+        }));
+        const styleCfg = {
+          theme: settings.theme || "dark",
+          opacity: Number.isFinite(Number(settings.opacity)) ? Number(settings.opacity) : 20,
+          radius: Number.isFinite(Number(settings.radius)) ? Number(settings.radius) : 28,
+          wallpaper: settings.wp || "aurora",
+          use24h: settings.use24h !== false
+        };
+        window.AndroidWidget.syncState(
+          wId,
+          settings.rotate || "manual",
+          JSON.stringify(liteCustom),
+          JSON.stringify(styleCfg)
+        );
+      } catch (e) {}
+    }
+
     function applySettings() {
       const root = document.documentElement;
       const t = THEMES[settings.theme] || THEMES.dark;
@@ -1377,6 +1400,7 @@
       document.getElementById("chk24h").checked = !!settings.use24h;
       document.getElementById("chkSec").checked = !!settings.showSec;
       document.getElementById("chkPlain").checked = !!settings.plainMode;
+      syncNativeWidget(settings.currentId);
 
       const filterBtn = document.getElementById("btnFilterUnmastered");
       filterBtn.classList.toggle("active", !!settings.filterUnmastered);
@@ -1417,14 +1441,7 @@
 
       renderVocabList(document.getElementById("searchVocab").value || "");
 
-      if (window.AndroidWidget && typeof window.AndroidWidget.syncState === "function") {
-        try {
-          const liteCustom = (customWords || []).map(w => ({
-            id: w.id, hanzi: w.hanzi, pinyin: w.pinyin, pos: w.pos, arti: w.arti
-          }));
-          window.AndroidWidget.syncState(word.id, settings.rotate || "manual", JSON.stringify(liteCustom));
-        } catch (e) {}
-      }
+      syncNativeWidget(word.id);
     }
 
     window.__selectWordFromAndroid = function(wordId) {
