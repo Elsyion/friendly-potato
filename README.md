@@ -4,10 +4,10 @@ Aplikasi & Widget layar utama Android untuk jam dan kosakata Mandarin **HSK 5** 
 
 ## Unduh APK Android (Native App + Widget Layar Utama)
 
-- **Unduh langsung `Widget-Glass-HSK5.apk` (Android 8.0+):**  
-  https://github.com/Elsyion/friendly-potato/releases/latest/download/Widget-Glass-HSK5.apk
-- **Halaman Rilis:**  
-  https://github.com/Elsyion/friendly-potato/releases/latest
+- **Unduh langsung `Widget-Glass-HSK5.apk` (Android 8.0+, ~577 KB):**  
+  https://elsyion.github.io/friendly-potato/downloads/Widget-Glass-HSK5.apk
+- **Tautan cadangan (GitHub Raw):**  
+  https://github.com/Elsyion/friendly-potato/raw/main/downloads/Widget-Glass-HSK5.apk
 
 ### Cara Memasang APK & Widget di HP Android
 1. Unduh file **`Widget-Glass-HSK5.apk`** lewat browser HP Anda.
